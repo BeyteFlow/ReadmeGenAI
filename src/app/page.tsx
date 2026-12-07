@@ -34,12 +34,6 @@ const webSiteJsonLd = {
   url: "https://readmegen-ai.vercel.app",
   description:
     "AI README generator for GitHub projects. Instantly create professional markdown documentation from any public repository.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target:
-      "https://readmegen-ai.vercel.app/generate?repo={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export default function Home() {
