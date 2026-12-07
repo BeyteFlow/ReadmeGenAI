@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import pkg from "../../package.json";
 import { Providers } from "./providers";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { OG_IMAGE } from "@/constants/seo";
 import "./globals.css";
 
@@ -111,9 +112,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-ink text-paper antialiased`}
       >
         <Providers>{children}</Providers>
+        <ScrollReveal />
         <Analytics />
       </body>
     </html>

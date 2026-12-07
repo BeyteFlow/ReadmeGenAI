@@ -24,10 +24,10 @@ export const FAQ = () => {
           {faqs.map((faq, i) => (
             <div
               key={i}
-              className="p-8 rounded-4xl bg-zinc-900/30 border border-white/5 hover:border-blue-500/20 transition-all"
+              className="p-8 rounded-4xl bg-zinc-900/30 border border-white/5 hover:border-lime/20 transition-all"
             >
               <div className="flex gap-5">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-lime/10 flex items-center justify-center text-lime shrink-0">
                   <HelpCircle size={20} />
                 </div>
                 <div>

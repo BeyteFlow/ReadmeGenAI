@@ -330,7 +330,7 @@ export default function ExamplesClient() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-blue-500/30">
+    <div className="min-h-screen bg-black text-white selection:bg-lime/30">
       <Navbar links={navLinks} />
 
       <main className="pt-32 pb-20 px-4">
@@ -362,7 +362,7 @@ export default function ExamplesClient() {
           {examples.map((example) => (
             <div
               key={example.repo}
-              className="group relative p-8 rounded-3xl bg-zinc-950 border border-white/5 hover:border-white/20 transition-all flex flex-col"
+              className="group relative p-8 rounded-none bg-zinc-950 border border-white/5 hover:border-white/20 transition-all flex flex-col"
             >
               <div className="flex justify-between items-start mb-6">
                 <span className="p-2.5 rounded-xl bg-white/5 text-[10px] font-semibold tracking-wider uppercase text-gray-300">
@@ -375,14 +375,14 @@ export default function ExamplesClient() {
                       repo: example.repo,
                     })
                   }
-                  className="flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-medium text-lime hover:text-paper transition-colors"
                   aria-label={`Preview sample README for ${example.repo}`}
                 >
                   <Eye size={14} /> Sample output
                 </button>
               </div>
 
-              <h2 className="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">
+              <h2 className="text-xl font-bold mb-2 group-hover:text-lime transition-colors">
                 {example.title}
               </h2>
 
@@ -482,7 +482,7 @@ export default function ExamplesClient() {
             onClick={() => setPreview(null)}
           >
             <div
-              className="bg-zinc-900 border border-white/10 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
+              className="bg-zinc-900 border border-white/10 w-full max-w-2xl rounded-none overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"

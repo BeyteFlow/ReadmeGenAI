@@ -89,7 +89,7 @@ export const SearchInput = ({
         className="relative group flex flex-col md:flex-row gap-4"
       >
         <div className="relative flex-grow">
-          <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-gray-500 group-focus-within:text-blue-500 transition-colors">
+          <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-gray-500 group-focus-within:text-lime transition-colors">
             <Github size={20} />
           </div>
           <input
@@ -113,7 +113,7 @@ export const SearchInput = ({
             aria-label={ariaLabel}
             className={`w-full bg-zinc-900/50 border ${
               error ? "border-red-500/50" : "border-white/10"
-            } rounded-2xl py-6 pl-14 pr-4 text-white placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all backdrop-blur-xl`}
+            } rounded-none py-6 pl-14 pr-4 text-white placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-lime/50 transition-all backdrop-blur-xl`}
           />
         </div>
 
@@ -121,7 +121,7 @@ export const SearchInput = ({
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
-            className="bg-zinc-900/50 border border-white/10 rounded-2xl px-6 py-6 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all backdrop-blur-xl appearance-none cursor-pointer min-w-[140px]"
+            className="bg-zinc-900/50 border border-white/10 rounded-none px-6 py-6 text-white focus:outline-none focus:ring-2 focus:ring-lime/50 transition-all backdrop-blur-xl appearance-none cursor-pointer min-w-[140px]"
           >
             {languages.map((lang) => (
               <option
@@ -137,7 +137,7 @@ export const SearchInput = ({
           <Button
             type="submit"
             disabled={isLoading || !url}
-            className="h-full px-8 shadow-lg shadow-blue-500/20 whitespace-nowrap"
+            className="h-full px-8 shadow-lg shadow-lime/20 whitespace-nowrap"
           >
             {isLoading ? (
               <Loader2 className="animate-spin" size={18} />
@@ -148,7 +148,7 @@ export const SearchInput = ({
         </div>
       </form>
       {privateRepoConsentRequired && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-4 text-sm text-amber-100">
+        <div className="rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-4 text-sm text-amber-100">
           <div className="flex items-start gap-3">
             <ShieldAlert size={18} className="mt-0.5 shrink-0 text-amber-300" />
             <div className="space-y-3">
@@ -187,7 +187,7 @@ export const SearchInput = ({
       )}
       {(error || (serverError && !privateRepoConsentRequired)) && (
         <div
-          className={`mt-4 rounded-2xl border px-4 py-3 text-sm animate-in fade-in slide-in-from-top-1 ${
+          className={`mt-4 rounded-none border px-4 py-3 text-sm animate-in fade-in slide-in-from-top-1 ${
             serverErrorCode === "rate_limited" || serverErrorCode === "timeout"
               ? "border-amber-500/30 bg-amber-500/10"
               : "border-red-500/20 bg-red-500/10"

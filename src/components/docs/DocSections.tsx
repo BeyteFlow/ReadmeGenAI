@@ -6,8 +6,8 @@ export const DocSections = () => {
   const sections = [
     {
       title: "Getting Started",
-      icon: <Rocket size={24} className="text-blue-400" />,
-      accentColor: "text-blue-400",
+      icon: <Rocket size={24} className="text-lime" />,
+      accentColor: "text-lime",
       items: [
         "Sign in via GitHub OAuth",
         "Paste repository SSH or HTTPS URL",
@@ -55,7 +55,7 @@ export const DocSections = () => {
           {sections.map((section, i) => (
             <div
               key={i}
-              className="p-10 rounded-3xl bg-zinc-950 border border-white/5 transition-all duration-300 group hover:border-blue-500/30"
+              className="p-10 rounded-none bg-zinc-950 border border-white/5 transition-all duration-300 group hover:border-lime/30"
             >
               <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
                 {section.icon}

@@ -5,11 +5,11 @@ import { Github, FileText, Zap, Download } from "lucide-react";
 export const QuickStart = () => {
   const steps = [
     {
-      icon: <Github size={24} className="text-blue-400" />,
+      icon: <Github size={24} className="text-lime" />,
       title: "Connect GitHub",
       desc: "Sign in with your GitHub account to access your repositories",
       step: 1,
-      accent: "text-blue-400",
+      accent: "text-lime",
     },
     {
       icon: <FileText size={24} className="text-emerald-400" />,
@@ -50,7 +50,7 @@ export const QuickStart = () => {
           {steps.map((s, i) => (
             <div
               key={i}
-              className="relative p-8 rounded-3xl bg-zinc-950 border border-white/5
+              className="relative p-8 rounded-none bg-zinc-950 border border-white/5
                          transition-all duration-300
                          hover:-translate-y-1
                          hover:border-white/20
@@ -58,7 +58,7 @@ export const QuickStart = () => {
             >
               <div className="flex flex-col items-center text-center">
                 <div className="relative mb-8">
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center transition-transform duration-300 hover:scale-110">
+                  <div className="w-16 h-16 rounded-none bg-white/5 flex items-center justify-center transition-transform duration-300 hover:scale-110">
                     {s.icon}
                   </div>
                   <div

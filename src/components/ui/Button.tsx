@@ -4,29 +4,30 @@ import { Slot } from "@radix-ui/react-slot";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "outline" | "ghost";
   children: React.ReactNode;
-  asChild?: boolean; // Add this prop
+  asChild?: boolean;
 }
 
 export const Button = ({
   children,
   variant = "primary",
   className = "",
-  asChild = false, // Default to false
+  asChild = false,
   ...props
 }: ButtonProps) => {
   const variants = {
-    primary: "bg-white text-black hover:bg-gray-200",
+    primary:
+      "bg-lime text-ink border-ink shadow-[4px_4px_0_0_var(--paper)] hover:shadow-[7px_7px_0_0_var(--paper)]",
     outline:
-      "bg-transparent border border-white/10 hover:bg-white/5 text-white",
-    ghost: "bg-transparent hover:text-white text-gray-400",
+      "bg-transparent text-paper border-paper/45 hover:border-paper hover:bg-paper hover:text-ink",
+    ghost:
+      "bg-transparent text-paper/60 border-transparent hover:text-paper",
   };
 
-  // If asChild is true, we render the 'Slot', otherwise we render 'button'
   const Component = asChild ? Slot : "button";
 
   return (
     <Component
-      className={`px-6 py-2.5 rounded-full font-medium transition-all flex items-center justify-center gap-2 group ${variants[variant]} ${className}`}
+      className={`press group inline-flex items-center justify-center gap-2 border-2 px-5 py-3 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.14em] ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

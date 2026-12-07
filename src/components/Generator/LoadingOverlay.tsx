@@ -22,9 +22,9 @@ export default function LoadingOverlay() {
   }, [steps.length]);
 
   return (
-    <div className="fixed inset-0 z-9999 bg-black text-white selection:bg-blue-500/30 font-sans antialiased flex flex-col items-center justify-center overflow-hidden px-6">
+    <div className="fixed inset-0 z-9999 bg-black text-white selection:bg-lime/30 font-sans antialiased flex flex-col items-center justify-center overflow-hidden px-6">
       {/* Background Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-lime/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
       <main className="z-10 flex flex-col items-center justify-center text-center max-w-4xl w-full">
@@ -37,7 +37,7 @@ export default function LoadingOverlay() {
         </h1>
 
         <div className="flex items-center gap-3 text-gray-400 font-medium mb-12 h-6">
-          <span className="inline-block w-4 h-4 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></span>
+          <span className="inline-block w-4 h-4 border-2 border-lime/30 border-t-lime rounded-full animate-spin"></span>
           <span className="animate-in fade-in slide-in-from-bottom-1 duration-300">
             {steps[loadingStep]}
           </span>
@@ -57,13 +57,13 @@ export default function LoadingOverlay() {
             </div>
           </div>
           <div className="p-6 font-mono text-xs text-left space-y-2 leading-relaxed h-40 overflow-hidden">
-            <div className="flex gap-2 text-blue-400/80">
+            <div className="flex gap-2 text-lime/80">
               <span className="shrink-0">[INFO]</span>
               <span className="text-gray-400">
                 Loading generative weights... OK
               </span>
             </div>
-            <div className="flex gap-2 text-blue-400/80">
+            <div className="flex gap-2 text-lime/80">
               <span className="shrink-0">[INFO]</span>
               <span className="text-gray-400">
                 Context window initialized (128k tokens)
@@ -94,7 +94,7 @@ export default function LoadingOverlay() {
               </div>
             )}
             <div className="pt-1">
-              <span className="text-blue-500">➜</span>
+              <span className="text-lime">➜</span>
               <span className="w-2 h-4 bg-white/20 inline-block animate-pulse align-middle ml-1"></span>
             </div>
           </div>
@@ -103,8 +103,8 @@ export default function LoadingOverlay() {
         {/* Feature Hints */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-xl">
           <div className="p-3 rounded-lg border border-white/5 bg-white/2 flex items-center gap-3 text-left">
-            <div className="w-8 h-8 rounded bg-blue-500/10 flex items-center justify-center shrink-0">
-              <Cpu size={16} className="text-blue-400" />
+            <div className="w-8 h-8 rounded bg-lime/10 flex items-center justify-center shrink-0">
+              <Cpu size={16} className="text-lime" />
             </div>
             <div>
               <h4 className="font-bold text-[11px] uppercase tracking-wider text-gray-400">

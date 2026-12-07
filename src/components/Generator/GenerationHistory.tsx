@@ -48,7 +48,7 @@ export const GenerationHistory = ({
   };
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-900/40 backdrop-blur-xl overflow-hidden">
+    <div className="w-full rounded-none border border-white/10 bg-zinc-900/40 backdrop-blur-xl overflow-hidden">
       <div className="flex items-center justify-between gap-4 px-4 py-3">
         <button
           type="button"
@@ -56,7 +56,7 @@ export const GenerationHistory = ({
           aria-expanded={open}
           className="flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
         >
-          <History size={16} className="text-blue-400" />
+          <History size={16} className="text-lime" />
           Recent generations
           <span className="text-xs text-zinc-500">({entries.length})</span>
           <ChevronDown
@@ -108,7 +108,7 @@ export const GenerationHistory = ({
                     onRestore(entry);
                   }}
                   className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/5 ${
-                    isActive ? "bg-blue-500/10" : ""
+                    isActive ? "bg-lime/10" : ""
                   }`}
                 >
                   <RotateCcw size={14} className="shrink-0 text-zinc-500" />
