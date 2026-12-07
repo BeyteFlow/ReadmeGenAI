@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
+import { ReadmeArtifact } from "@/components/sections/ReadmeArtifact";
+import { Steps } from "@/components/sections/Steps";
 import { Features } from "@/components/sections/Features";
 import { SEOSection } from "@/components/sections/SEOSection";
+import { CTA } from "@/components/sections/CTA";
 import { Footer } from "@/components/layout/Footer";
 import { Code, Layout, FileText } from "lucide-react";
 import { navLinks } from "@/constants/navLinks";
@@ -34,35 +38,29 @@ const webSiteJsonLd = {
   url: "https://readmegen-ai.vercel.app",
   description:
     "AI README generator for GitHub projects. Instantly create professional markdown documentation from any public repository.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target:
-      "https://readmegen-ai.vercel.app/generate?repo={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export default function Home() {
   const featureList = [
     {
-      icon: <Code size={24} />,
-      title: "Context Awareness",
+      icon: <Code size={17} />,
+      title: "Context awareness",
       desc: "Detects frameworks and dependencies automatically using advanced AST parsing.",
     },
     {
-      icon: <Layout size={24} />,
-      title: "Clean Templates",
-      desc: "Formatted Markdown following GitHub best practices for maximum readability.",
+      icon: <Layout size={17} />,
+      title: "Clean templates",
+      desc: "Formatted markdown following GitHub best practices for maximum readability.",
     },
     {
-      icon: <FileText size={24} />,
-      title: "AI Optimization",
+      icon: <FileText size={17} />,
+      title: "AI optimization",
       desc: "Leverages Gemini 3 Flash to ensure project clarity and SEO-friendly documentation.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-blue-500/30">
+    <div className="min-h-screen bg-ink text-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
@@ -71,11 +69,12 @@ export default function Home() {
 
       <main>
         <Hero />
-
-        <SEOSection />
-
-        {/* Removed the wrapper div that had the duplicate id="features" */}
+        <Marquee />
+        <ReadmeArtifact />
+        <Steps />
         <Features items={featureList} />
+        <SEOSection />
+        <CTA />
       </main>
 
       <Footer />
