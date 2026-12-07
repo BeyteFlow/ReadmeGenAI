@@ -7,6 +7,7 @@ import { SEOSection } from "@/components/sections/SEOSection";
 import { Footer } from "@/components/layout/Footer";
 import { Code, Layout, FileText } from "lucide-react";
 import { navLinks } from "@/constants/navLinks";
+import { OG_IMAGE } from "@/constants/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     description:
       "Instantly create professional GitHub README files with ReadmeGenAI. Our AI README generator analyzes your repo and produces polished markdown docs in seconds.",
     url: "/",
+    images: [OG_IMAGE],
   },
 };
 
