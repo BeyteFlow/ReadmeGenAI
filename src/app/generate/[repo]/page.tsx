@@ -33,12 +33,18 @@ export async function generateMetadata({
 
   const repoDisplayName = repo.split("/").slice(-1)[0] ?? repo;
 
+  // `repo` is one decoded path segment, so "facebook/react" must be re-encoded
+  // back to "facebook%2Freact". Without this the canonical and og:url point at
+  // /generate/facebook/react, which is a two-segment path that 404s.
+  const encodedRepo = encodeURIComponent(repo);
+  const pagePath = `/generate/${encodedRepo}`;
+
   return {
     // The root layout template appends "| ReadmeGenAI" — do not repeat it here.
     title: `AI-Generated README for ${repoDisplayName}`,
     description: `Use ReadmeGenAI to automatically generate a professional README.md for the ${repo} repository. Paste your repo URL and get documentation instantly.`,
     alternates: {
-      canonical: `/generate/${repo}`,
+      canonical: pagePath,
     },
     // These pages carry no unique crawlable content — they only pre-fill a form.
     // noindex keeps the URL space from becoming an index-bloat liability.
@@ -49,7 +55,7 @@ export async function generateMetadata({
     openGraph: {
       title: `README for ${repoDisplayName} | ReadmeGenAI`,
       description: `Generate a polished README.md for ${repo} using ReadmeGenAI.`,
-      url: `/generate/${repo}`,
+      url: pagePath,
       siteName: "ReadmeGenAI",
       images: [
         {

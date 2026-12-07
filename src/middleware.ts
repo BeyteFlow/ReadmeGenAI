@@ -18,6 +18,14 @@ const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
 
 const NOINDEX = "noindex, follow";
 
+function notFoundResponse(request: NextRequest) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/__not_found";
+  const response = NextResponse.rewrite(url, { status: 404 });
+  response.headers.set("X-Robots-Tag", NOINDEX);
+  return response;
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -25,7 +33,15 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const slug = decodeURIComponent(pathname.slice("/generate/".length));
+  // decodeURIComponent throws on malformed input such as /generate/%E0%A4%A,
+  // which would surface as a 500 with no X-Robots-Tag. Treat it as invalid.
+  let slug: string;
+  try {
+    slug = decodeURIComponent(pathname.slice("/generate/".length));
+  } catch {
+    return notFoundResponse(request);
+  }
+
   const isValid = slug.length <= 140 && REPO_PATTERN.test(slug);
 
   if (isValid) {
@@ -35,11 +51,7 @@ export function middleware(request: NextRequest) {
   }
 
   // Rewrite to the not-found route, which Next serves with a real 404 status.
-  const url = request.nextUrl.clone();
-  url.pathname = "/__not_found";
-  const response = NextResponse.rewrite(url, { status: 404 });
-  response.headers.set("X-Robots-Tag", NOINDEX);
-  return response;
+  return notFoundResponse(request);
 }
 
 export const config = {
