@@ -2,12 +2,8 @@ import type { Metadata } from "next";
 import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
-import { ReadmeArtifact } from "@/components/sections/ReadmeArtifact";
-import { Steps } from "@/components/sections/Steps";
 import { Features } from "@/components/sections/Features";
 import { SEOSection } from "@/components/sections/SEOSection";
-import { CTA } from "@/components/sections/CTA";
 import { Footer } from "@/components/layout/Footer";
 import { Code, Layout, FileText } from "lucide-react";
 import { navLinks } from "@/constants/navLinks";
@@ -43,24 +39,24 @@ const webSiteJsonLd = {
 export default function Home() {
   const featureList = [
     {
-      icon: <Code size={17} />,
-      title: "Context awareness",
+      icon: <Code size={24} />,
+      title: "Context Awareness",
       desc: "Detects frameworks and dependencies automatically using advanced AST parsing.",
     },
     {
-      icon: <Layout size={17} />,
-      title: "Clean templates",
-      desc: "Formatted markdown following GitHub best practices for maximum readability.",
+      icon: <Layout size={24} />,
+      title: "Clean Templates",
+      desc: "Formatted Markdown following GitHub best practices for maximum readability.",
     },
     {
-      icon: <FileText size={17} />,
-      title: "AI optimization",
+      icon: <FileText size={24} />,
+      title: "AI Optimization",
       desc: "Leverages Gemini 3 Flash to ensure project clarity and SEO-friendly documentation.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-ink text-paper">
+    <div className="min-h-screen bg-black text-white selection:bg-blue-500/30">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
@@ -69,12 +65,11 @@ export default function Home() {
 
       <main>
         <Hero />
-        <Marquee />
-        <ReadmeArtifact />
-        <Steps />
-        <Features items={featureList} />
+
         <SEOSection />
-        <CTA />
+
+        {/* Removed the wrapper div that had the duplicate id="features" */}
+        <Features items={featureList} />
       </main>
 
       <Footer />
