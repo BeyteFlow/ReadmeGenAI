@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Cpu, Globe, ShieldCheck, Sparkles, Zap, Code2 } from "lucide-react";
 import { navLinks } from "@/constants/navLinks";
+import { OG_IMAGE } from "@/constants/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Features | ReadmeGenAI" },
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     description:
       "Discover ReadmeGenAI features: AI README generator powered by Gemini, GitHub Octokit integration, instant generation, and framework-aware documentation.",
     url: "/features",
+    images: [OG_IMAGE],
   },
 };
 

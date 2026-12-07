@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import GeneratePageClient from "./GeneratePageClient";
+import { OG_IMAGE } from "@/constants/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Generate README | ReadmeGenAI" },
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description:
       "Paste any GitHub repository URL and instantly generate a polished, professional README with ReadmeGenAI — the free AI README generator for developers.",
     url: "/generate",
+    images: [OG_IMAGE],
   },
 };
 

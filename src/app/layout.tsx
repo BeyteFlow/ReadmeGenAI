@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import pkg from "../../package.json";
 import { Providers } from "./providers";
+import { OG_IMAGE } from "@/constants/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,9 +27,11 @@ export const metadata: Metadata = {
   description:
     "Instantly create professional GitHub README files with ReadmeGenAI. Our AI README generator analyzes your repo and produces polished markdown docs in seconds.",
   icons: {
-    icon: "/ReadmeGenAI.png",
-    shortcut: "/ReadmeGenAI.png",
-    apple: "/ReadmeGenAI.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
   },
   openGraph: {
     title: "AI README Generator for GitHub Projects | ReadmeGenAI",
@@ -36,14 +39,7 @@ export const metadata: Metadata = {
       "Instantly create professional GitHub README files with ReadmeGenAI. Our AI README generator analyzes your repo and produces polished markdown docs in seconds.",
     url: "/",
     siteName: "ReadmeGenAI",
-    images: [
-      {
-        url: "/ReadmeGenAI.png",
-        width: 1200,
-        height: 630,
-        alt: "ReadmeGenAI - AI README Generator for GitHub Projects",
-      },
-    ],
+    images: [OG_IMAGE],
     locale: "en_US",
     type: "website",
   },
@@ -52,11 +48,7 @@ export const metadata: Metadata = {
     title: "Generate README Files with AI",
     description:
       "Paste your GitHub repository URL and get a professional readme.md instantly.",
-    images: ["/ReadmeGenAI.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
+    images: [OG_IMAGE],
   },
 };
 
@@ -105,13 +97,6 @@ export default function RootLayout({
       "Automated tech stack analysis",
       "Professional markdown formatting",
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: "27",
-    },
     sameAs: ["https://github.com/BeyteFlow/ReadmeGenAI"],
   };
 

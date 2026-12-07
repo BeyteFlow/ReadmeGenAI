@@ -5,6 +5,7 @@ import { QuickStart } from "@/components/docs/QuickStart";
 import { DocSections } from "@/components/docs/DocSections";
 import { FAQ } from "@/components/docs/FAQ";
 import { navLinks } from "@/constants/navLinks";
+import { OG_IMAGE } from "@/constants/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Documentation | ReadmeGenAI" },
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Learn how to use ReadmeGenAI, the AI README generator for GitHub. Quick-start guides, API docs, FAQs, and tips for perfect GitHub README files.",
     url: "/docs",
+    images: [OG_IMAGE],
   },
 };
 
