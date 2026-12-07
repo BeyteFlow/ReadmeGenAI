@@ -20,7 +20,8 @@ const nextConfig: NextConfig = {
         // Static assets in /public are not content-hashed, so they cannot be
         // served immutable. A long max-age with SWR keeps them cacheable while
         // still picking up an overwrite within a day.
-        source: "/:file(favicon\\.ico|og-image\\.png|icon-192\\.png|apple-icon\\.png|ReadmeGenAI\\.png)",
+        source:
+          "/:file(favicon\\.ico|og-image\\.png|icon-192\\.png|apple-icon\\.png|ReadmeGenAI\\.png)",
         headers: [
           {
             key: "Cache-Control",

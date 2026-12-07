@@ -352,8 +352,8 @@ export default function ExamplesClient() {
           </p>
           <p className="text-gray-500 text-sm max-w-2xl mx-auto mt-6">
             Sample output, shown to illustrate format. Repository names, star
-            counts and links are real; the markdown is an example of the
-            section layout, not a generation from that repository.
+            counts and links are real; the markdown is an example of the section
+            layout, not a generation from that repository.
           </p>
         </div>
 
