@@ -5,14 +5,14 @@ import { OG_IMAGE } from "@/constants/seo";
 export const metadata: Metadata = {
   title: { absolute: "Examples | ReadmeGenAI" },
   description:
-    "See the README structure ReadmeGenAI produces for Next.js apps, Go services, TypeScript libraries, Rust crates and Python APIs — with real repositories and live star counts.",
+    "See the README structure ReadmeGenAI produces for Next.js, Go, TypeScript, Rust and Python projects, shown on real repositories.",
   alternates: {
     canonical: "/examples",
   },
   openGraph: {
     title: "Examples | ReadmeGenAI",
     description:
-      "See the README structure ReadmeGenAI produces for Next.js apps, Go services, TypeScript libraries, Rust crates and Python APIs — with real repositories and live star counts.",
+      "See the README structure ReadmeGenAI produces for Next.js, Go, TypeScript, Rust and Python projects, shown on real repositories.",
     url: "/examples",
     images: [OG_IMAGE],
   },
