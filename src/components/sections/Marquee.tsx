@@ -68,7 +68,10 @@ const Copy = ({
 );
 
 export const Marquee = () => (
-  <section aria-label="Supported stacks and sections" className="border-b-2 border-paper/20">
+  <section
+    aria-label="Supported stacks and sections"
+    className="border-b-2 border-paper/20"
+  >
     <div className="flex items-stretch bg-ink-2 py-3">
       <span className="label hidden shrink-0 border-r-2 border-paper/20 px-4 text-paper/35 sm:flex sm:items-center">
         Reads

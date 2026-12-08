@@ -4,11 +4,16 @@ import { ArrowUpRight } from "lucide-react";
 
 export const CTA = () => (
   <section className="relative overflow-hidden bg-accent text-ink">
-    <div aria-hidden className="grid-bg-ink pointer-events-none absolute inset-0" />
+    <div
+      aria-hidden
+      className="grid-bg-ink pointer-events-none absolute inset-0"
+    />
 
     <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
       <div className="flex items-center justify-between gap-4 border-b-2 border-ink/25 py-4">
-        <span className="label border-2 border-ink px-2 py-1.5">[06] Start</span>
+        <span className="label border-2 border-ink px-2 py-1.5">
+          [06] Start
+        </span>
         <span className="label text-ink/60">No account required</span>
       </div>
 

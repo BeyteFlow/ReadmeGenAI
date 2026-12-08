@@ -34,7 +34,10 @@ const notes = [
 
 export const SEOSection = () => (
   <section className="relative overflow-hidden bg-paper text-ink">
-    <div aria-hidden className="grid-bg-ink pointer-events-none absolute inset-0" />
+    <div
+      aria-hidden
+      className="grid-bg-ink pointer-events-none absolute inset-0"
+    />
 
     <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
       <div className="grid grid-cols-1 gap-x-10 gap-y-8 border-b-2 border-ink/20 py-10 md:grid-cols-12 md:py-14">

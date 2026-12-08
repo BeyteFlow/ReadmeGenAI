@@ -55,7 +55,10 @@ export const Features = ({ items }: { items: FeatureItem[] }) => (
       </div>
 
       <div className="border-t-2 border-paper/20">
-        <Link href="/features" className="group flex items-center justify-between py-5">
+        <Link
+          href="/features"
+          className="group flex items-center justify-between py-5"
+        >
           <span className="label text-paper/40 transition-colors group-hover:text-paper">
             Full feature list
           </span>

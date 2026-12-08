@@ -15,7 +15,10 @@ const columns = [
     title: "Project",
     links: [
       { name: "Repository", href: "https://github.com/BeyteFlow/ReadmeGenAI" },
-      { name: "Issues", href: "https://github.com/BeyteFlow/ReadmeGenAI/issues" },
+      {
+        name: "Issues",
+        href: "https://github.com/BeyteFlow/ReadmeGenAI/issues",
+      },
       {
         name: "License",
         href: "https://github.com/BeyteFlow/ReadmeGenAI/blob/main/LICENSE",
@@ -32,7 +35,9 @@ export const Footer = () => (
         <div className="max-w-[34ch]">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center border-2 border-paper bg-lime text-ink shadow-[3px_3px_0_0_var(--paper)]">
-              <span className="font-mono text-sm font-bold leading-none">R</span>
+              <span className="font-mono text-sm font-bold leading-none">
+                R
+              </span>
             </span>
             <span className="font-mono text-[13px] font-bold tracking-tight">
               Readme<span className="text-accent">Gen</span>AI

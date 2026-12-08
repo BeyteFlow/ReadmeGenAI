@@ -1,13 +1,7 @@
 import React from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 
-const Row = ({
-  n,
-  children,
-}: {
-  n: number;
-  children?: React.ReactNode;
-}) => (
+const Row = ({ n, children }: { n: number; children?: React.ReactNode }) => (
   <div className="flex gap-3">
     <span className="w-4 shrink-0 select-none text-right text-paper/20">
       {n}
@@ -24,7 +18,10 @@ const Badge = ({ children }: { children: React.ReactNode }) => (
 
 export const ReadmeArtifact = () => (
   <section className="relative overflow-hidden bg-lime text-ink">
-    <div aria-hidden className="grid-bg-ink pointer-events-none absolute inset-0" />
+    <div
+      aria-hidden
+      className="grid-bg-ink pointer-events-none absolute inset-0"
+    />
 
     <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink/25 py-6">
@@ -208,7 +205,10 @@ export const ReadmeArtifact = () => (
           "License & contributing",
           "Copy as markdown",
         ].map((item) => (
-          <span key={item} className="label flex items-center gap-2 text-ink/60">
+          <span
+            key={item}
+            className="label flex items-center gap-2 text-ink/60"
+          >
             <span className="text-accent">✕</span>
             {item}
           </span>

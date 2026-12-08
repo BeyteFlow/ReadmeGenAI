@@ -171,7 +171,10 @@ export const MarkdownPreview = ({ content }: { content: string }) => {
             <FileCode size={12} /> readme.md
           </span>
           <div className="flex">
-            <button onClick={() => setView("preview")} className={tabClass(view === "preview")}>
+            <button
+              onClick={() => setView("preview")}
+              className={tabClass(view === "preview")}
+            >
               Preview
             </button>
             <button

@@ -365,7 +365,11 @@ export default function ExamplesClient() {
                 <article
                   key={example.repo}
                   data-reveal
-                  style={{ "--reveal-delay": `${index * 55}ms` } as React.CSSProperties}
+                  style={
+                    {
+                      "--reveal-delay": `${index * 55}ms`,
+                    } as React.CSSProperties
+                  }
                   className="group flex flex-col border-b-2 border-paper/20 p-6 transition-colors duration-200 hover:bg-paper hover:text-ink md:p-8 lg:border-r-2 lg:[&:nth-child(3n)]:border-r-0"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -470,7 +474,9 @@ export default function ExamplesClient() {
                 <article
                   key={note.title}
                   data-reveal
-                  style={{ "--reveal-delay": `${i * 55}ms` } as React.CSSProperties}
+                  style={
+                    { "--reveal-delay": `${i * 55}ms` } as React.CSSProperties
+                  }
                   className="border-b-2 border-paper/20 p-6 md:p-8 md:even:border-l-2 md:even:border-paper/20 md:[&:nth-last-child(-n+2)]:border-b-0"
                 >
                   <div className="flex items-center gap-3">

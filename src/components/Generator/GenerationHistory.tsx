@@ -126,7 +126,9 @@ export const GenerationHistory = ({
                     </span>
                     <span
                       className={`mt-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
-                        isActive ? "text-ink/60" : "text-paper/35 group-hover:text-ink/45"
+                        isActive
+                          ? "text-ink/60"
+                          : "text-paper/35 group-hover:text-ink/45"
                       }`}
                     >
                       <Clock size={10} />

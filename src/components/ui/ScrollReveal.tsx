@@ -32,8 +32,7 @@ export const ScrollReveal = () => {
         });
 
       if (bar) {
-        const max =
-          document.documentElement.scrollHeight - window.innerHeight;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
         const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
         bar.style.transform = `scaleX(${Math.min(progress, 100) / 100})`;
       }
