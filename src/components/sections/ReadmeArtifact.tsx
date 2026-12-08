@@ -3,7 +3,7 @@ import { ArrowRight, Check, Copy } from "lucide-react";
 
 const Row = ({ n, children }: { n: number; children?: React.ReactNode }) => (
   <div className="flex gap-3">
-    <span className="w-4 shrink-0 select-none text-right text-paper/20">
+    <span className="w-4 shrink-0 select-none text-right text-paper/55">
       {n}
     </span>
     <span className="min-w-0 whitespace-pre">{children}</span>
@@ -40,8 +40,8 @@ export const ReadmeArtifact = () => (
         {/* source */}
         <div className="scan relative overflow-hidden border-2 border-ink bg-ink p-5 text-paper shadow-[6px_6px_0_0_var(--ink)] sm:p-6">
           <div className="mb-5 flex items-center justify-between border-b-2 border-paper/15 pb-3">
-            <span className="label text-paper/40">
-              readme.md <span className="text-paper/20">/ raw</span>
+            <span className="label text-paper/55">
+              readme.md <span className="text-paper/55">/ raw</span>
             </span>
             <span className="flex items-center gap-2">
               <Check size={12} className="text-lime" />
@@ -51,23 +51,23 @@ export const ReadmeArtifact = () => (
 
           <div className="space-y-[5px] overflow-x-auto overflow-y-hidden font-mono text-[11.5px] leading-[1.6] text-paper/70 sm:text-xs">
             <Row n={1}>
-              <span className="text-paper/25">#</span>{" "}
+              <span className="text-paper/55">#</span>{" "}
               <span className="text-paper">awesome-project</span>
             </Row>
             <Row n={2} />
             <Row n={3}>
-              <span className="text-paper/25">
+              <span className="text-paper/55">
                 [![CI](https://img.shields.io/badge/build-passing
               </span>
             </Row>
             <Row n={4}>
-              <span className="text-paper/25">
+              <span className="text-paper/55">
                 [![License](https://img.shields.io/badge/license-MIT
               </span>
             </Row>
             <Row n={5} />
             <Row n={6}>
-              <span className="text-paper/25">&gt;</span>{" "}
+              <span className="text-paper/55">&gt;</span>{" "}
               <span className="text-paper/55">
                 A production-grade starter kit for teams that ship.
               </span>
@@ -106,17 +106,17 @@ export const ReadmeArtifact = () => (
             </Row>
             <Row n={18} />
             <Row n={19}>
-              <span className="text-paper/35">
+              <span className="text-paper/55">
                 {"import { createApp } from"}
               </span>
             </Row>
             <Row n={20}>
               <span className="text-lime/85">createApp</span>
-              <span className="text-paper/35">{"({ telemetry: true })"}</span>
+              <span className="text-paper/55">{"({ telemetry: true })"}</span>
             </Row>
             <Row n={21} />
             <Row n={22}>
-              <span className="text-paper/25">
+              <span className="text-paper/55">
                 {"<!-- written by readmegen.ai -->"}
               </span>
             </Row>
@@ -128,17 +128,17 @@ export const ReadmeArtifact = () => (
         {/* rendered */}
         <div className="scan relative flex flex-col overflow-hidden border-2 border-ink bg-paper text-ink shadow-[6px_6px_0_0_var(--ink)]">
           <div className="flex items-center justify-between border-b-2 border-ink px-5 py-3">
-            <span className="label text-ink/50">
-              Preview <span className="text-ink/25">/ gfm</span>
+            <span className="label text-ink/65">
+              Preview <span className="text-ink/65">/ gfm</span>
             </span>
-            <span className="flex items-center gap-2 text-ink/50">
+            <span className="flex items-center gap-2 text-ink/65">
               <Copy size={12} />
               <span className="label">Copy markdown</span>
             </span>
           </div>
 
           <div className="flex-1 px-5 py-6 sm:px-7">
-            <p className="label mb-3 flex items-center gap-2 text-ink/50">
+            <p className="label mb-3 flex items-center gap-2 text-ink/65">
               <span className="h-1.5 w-1.5 bg-accent" />
               BeyteFlow / awesome-project
             </p>
@@ -159,7 +159,7 @@ export const ReadmeArtifact = () => (
 
             <div className="mt-6 border-t-2 border-ink/15">
               <div className="py-4">
-                <h4 className="label text-ink/50">Overview</h4>
+                <h4 className="label text-ink/65">Overview</h4>
                 <p className="mt-2 max-w-[46ch] text-[13px] leading-relaxed text-ink/70">
                   Ships auth, billing and docs out of the box — the template you
                   would have written anyway, minus the weekend it costs.
@@ -167,18 +167,18 @@ export const ReadmeArtifact = () => (
               </div>
 
               <div className="border-t-2 border-ink/15 py-4">
-                <h4 className="label text-ink/50">Install</h4>
+                <h4 className="label text-ink/65">Install</h4>
                 <div className="mt-2 flex items-center justify-between gap-4 border-2 border-ink bg-ink px-3 py-2 font-mono text-[11px] text-lime">
                   <span>
-                    <span className="text-paper/40">$</span> pnpm add
+                    <span className="text-paper/55">$</span> pnpm add
                     awesome-project
                   </span>
-                  <Copy size={11} className="shrink-0 text-paper/50" />
+                  <Copy size={11} className="shrink-0 text-paper/55" />
                 </div>
               </div>
 
               <div className="border-t-2 border-ink/15 py-4">
-                <h4 className="label text-ink/50">Contributing</h4>
+                <h4 className="label text-ink/65">Contributing</h4>
                 <p className="mt-2 text-[13px] leading-relaxed text-ink/65">
                   Issues and pull requests are welcome. Read CONTRIBUTING.md
                   before opening one.
@@ -186,8 +186,8 @@ export const ReadmeArtifact = () => (
               </div>
 
               <div className="flex items-center justify-between border-t-2 border-ink/15 pt-4">
-                <span className="label text-ink/45">MIT © 2026 BeyteFlow</span>
-                <span className="label flex items-center gap-1.5 text-ink/45">
+                <span className="label text-ink/65">MIT © 2026 BeyteFlow</span>
+                <span className="label flex items-center gap-1.5 text-ink/65">
                   Read the rest
                   <ArrowRight size={11} />
                 </span>

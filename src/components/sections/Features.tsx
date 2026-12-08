@@ -20,7 +20,7 @@ export const Features = ({ items }: { items: FeatureItem[] }) => (
             Everything an AI README generator should do
           </h2>
         </div>
-        <p className="max-w-[42ch] text-sm leading-relaxed text-paper/45">
+        <p className="max-w-[42ch] text-sm leading-relaxed text-paper/55">
           Context detection, clean markdown, GitHub conventions. The boring
           parts of documentation, handled before you open the file.
         </p>
@@ -38,7 +38,7 @@ export const Features = ({ items }: { items: FeatureItem[] }) => (
               <span className="flex h-10 w-10 items-center justify-center border-2 border-paper/40 text-paper/70 transition-colors duration-200 group-hover:border-ink group-hover:bg-lime group-hover:text-ink">
                 {feature.icon}
               </span>
-              <span className="font-mono text-[11px] font-bold text-paper/25 group-hover:text-ink/30">
+              <span className="font-mono text-[11px] font-bold text-paper/55 group-hover:text-ink/65">
                 0{idx + 1}
               </span>
             </div>
@@ -46,7 +46,7 @@ export const Features = ({ items }: { items: FeatureItem[] }) => (
               <h3 className="text-lg font-black uppercase tracking-[-0.01em]">
                 {feature.title}
               </h3>
-              <p className="mt-2.5 max-w-[36ch] text-sm leading-relaxed text-paper/50 group-hover:text-ink/65">
+              <p className="mt-2.5 max-w-[36ch] text-sm leading-relaxed text-paper/55 group-hover:text-ink/65">
                 {feature.desc}
               </p>
             </div>
@@ -59,12 +59,12 @@ export const Features = ({ items }: { items: FeatureItem[] }) => (
           href="/features"
           className="group flex items-center justify-between py-5"
         >
-          <span className="label text-paper/40 transition-colors group-hover:text-paper">
+          <span className="label text-paper/55 transition-colors group-hover:text-paper">
             Full feature list
           </span>
           <ArrowUpRight
             size={16}
-            className="text-paper/30 transition-all duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-lime"
+            className="text-paper/55 transition-all duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-lime"
           />
         </Link>
       </div>

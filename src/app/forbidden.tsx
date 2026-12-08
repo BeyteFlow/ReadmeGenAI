@@ -15,7 +15,7 @@ export default function Forbidden() {
         <>
           Permissions
           <br />
-          <span className="text-paper/30">denied.</span>
+          <span className="text-paper/55">denied.</span>
         </>
       }
       lede="You don't have permission to access this resource. This area is restricted to authorized accounts."

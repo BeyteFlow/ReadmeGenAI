@@ -30,8 +30,8 @@ export const QuickStart = () => {
     <section className="border-b-2 border-paper/20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
-          <h2 className="label text-paper/45">Quick start</h2>
-          <span className="label text-paper/25">4 steps · about 2 minutes</span>
+          <h2 className="label text-paper/55">Quick start</h2>
+          <span className="label text-paper/55">4 steps · about 2 minutes</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">

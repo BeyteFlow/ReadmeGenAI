@@ -33,7 +33,7 @@ export const Steps = () => (
             Three moves
           </h2>
         </div>
-        <p className="label text-paper/35">Roughly four seconds, end to end</p>
+        <p className="label text-paper/55">Roughly four seconds, end to end</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 py-6 lg:grid-cols-3">
@@ -48,12 +48,12 @@ export const Steps = () => (
               <span className="flex h-11 w-11 items-center justify-center border-2 border-paper/40 font-mono text-lg font-bold text-paper/70 transition-colors duration-200 group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
                 {step.n}
               </span>
-              <span className="label text-paper/25">{step.meta}</span>
+              <span className="label text-paper/55">{step.meta}</span>
             </div>
             <h3 className="mt-6 text-xl font-black uppercase tracking-[-0.01em]">
               {step.title}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-paper/50">
+            <p className="mt-3 text-sm leading-relaxed text-paper/55">
               {step.body}
             </p>
           </div>

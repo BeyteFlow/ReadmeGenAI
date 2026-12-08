@@ -108,8 +108,8 @@ export default function FeaturesPage() {
         <section className="border-b-2 border-paper/20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
             <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
-              <span className="label text-paper/45">Capabilities</span>
-              <span className="label text-paper/25">01 → 06</span>
+              <span className="label text-paper/55">Capabilities</span>
+              <span className="label text-paper/55">01 → 06</span>
             </div>
 
             <div className="grid grid-cols-1 border-paper/20 md:grid-cols-2 lg:grid-cols-3">
@@ -123,7 +123,7 @@ export default function FeaturesPage() {
                   className="group flex flex-col gap-6 border-b-2 border-paper/20 p-6 transition-colors duration-200 hover:bg-paper hover:text-ink md:p-8 lg:border-r-2 lg:[&:nth-child(3n)]:border-r-0"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="label text-paper/35 group-hover:text-ink/40">
+                    <span className="label text-paper/55 group-hover:text-ink/65">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="flex h-11 w-11 items-center justify-center border-2 border-paper/30 text-lime transition-colors group-hover:border-ink group-hover:text-ink">

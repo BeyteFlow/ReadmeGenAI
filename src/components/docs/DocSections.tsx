@@ -40,8 +40,8 @@ export const DocSections = () => {
     <section className="border-b-2 border-paper/20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
-          <h2 className="label text-paper/45">Reference</h2>
-          <span className="label text-paper/25">Everything you need</span>
+          <h2 className="label text-paper/55">Reference</h2>
+          <span className="label text-paper/55">Everything you need</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3">
@@ -59,7 +59,7 @@ export const DocSections = () => {
                 <h3 className="text-[13px] font-black uppercase tracking-[0.02em]">
                   {section.title}
                 </h3>
-                <span className="label ml-auto text-paper/25 group-hover:text-ink/30">
+                <span className="label ml-auto text-paper/55 group-hover:text-ink/65">
                   0{i + 1}
                 </span>
               </header>

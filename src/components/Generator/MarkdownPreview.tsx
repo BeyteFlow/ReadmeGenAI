@@ -40,7 +40,7 @@ export const MarkdownPreview = ({ content }: { content: string }) => {
     `press border-2 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] ${
       active
         ? "border-ink bg-ink text-lime"
-        : "border-ink/25 text-ink/50 hover:border-ink hover:text-ink"
+        : "border-ink/25 text-ink/65 hover:border-ink hover:text-ink"
     }`;
 
   return (

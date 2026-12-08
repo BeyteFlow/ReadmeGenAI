@@ -88,7 +88,7 @@ export default function DocsPage() {
             <>
               Documentation,
               <br />
-              <span className="text-paper/35">at your</span>
+              <span className="text-paper/55">at your</span>
               <br />
               fingertips.
             </>

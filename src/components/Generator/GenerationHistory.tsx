@@ -58,7 +58,7 @@ export const GenerationHistory = ({
         >
           <History size={14} className="text-lime" />
           Recent generations
-          <span className="text-paper/35">({entries.length})</span>
+          <span className="text-paper/55">({entries.length})</span>
           <ChevronDown
             size={13}
             className={`transition-transform ${open ? "rotate-180" : ""}`}
@@ -67,7 +67,7 @@ export const GenerationHistory = ({
 
         {confirmClear ? (
           <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span className="text-paper/45">Clear all?</span>
+            <span className="text-paper/55">Clear all?</span>
             <button
               type="button"
               onClick={handleClear}
@@ -78,7 +78,7 @@ export const GenerationHistory = ({
             <button
               type="button"
               onClick={() => setConfirmClear(false)}
-              className="text-paper/50 hover:text-paper"
+              className="text-paper/55 hover:text-paper"
             >
               No
             </button>
@@ -87,7 +87,7 @@ export const GenerationHistory = ({
           <button
             type="button"
             onClick={handleClear}
-            className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/35 transition-colors hover:text-accent"
+            className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/55 transition-colors hover:text-accent"
           >
             <Trash2 size={12} />
             Clear history
@@ -116,7 +116,7 @@ export const GenerationHistory = ({
                 >
                   <RotateCcw
                     size={13}
-                    className={`shrink-0 ${isActive ? "text-ink" : "text-paper/35 group-hover:text-ink/50"}`}
+                    className={`shrink-0 ${isActive ? "text-ink" : "text-paper/55 group-hover:text-ink/65"}`}
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-mono text-[11px]">
@@ -126,7 +126,7 @@ export const GenerationHistory = ({
                       className={`mt-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
                         isActive
                           ? "text-ink/60"
-                          : "text-paper/35 group-hover:text-ink/45"
+                          : "text-paper/55 group-hover:text-ink/65"
                       }`}
                     >
                       <Clock size={10} />
@@ -138,7 +138,7 @@ export const GenerationHistory = ({
                     className={`shrink-0 border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${
                       isActive
                         ? "border-ink/30 text-ink/70"
-                        : "border-paper/20 text-paper/45 group-hover:border-ink/25 group-hover:text-ink/50"
+                        : "border-paper/20 text-paper/55 group-hover:border-ink/25 group-hover:text-ink/65"
                     }`}
                   >
                     {entry.language}
@@ -151,8 +151,8 @@ export const GenerationHistory = ({
                   title="Delete generation"
                   className={`mr-3 shrink-0 border-2 border-transparent p-1.5 opacity-0 transition-colors hover:text-accent focus:opacity-100 group-hover:opacity-100 ${
                     isActive
-                      ? "text-ink/50"
-                      : "text-paper/40 group-hover:text-ink/40 hover:border-accent/40"
+                      ? "text-ink/65"
+                      : "text-paper/55 group-hover:text-ink/65 hover:border-accent/40"
                   }`}
                 >
                   <Trash2 size={13} />
@@ -163,7 +163,7 @@ export const GenerationHistory = ({
         </ul>
       )}
 
-      <p className="border-t-2 border-paper/15 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper/30">
+      <p className="border-t-2 border-paper/15 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper/55">
         Saved only in this browser on this device
       </p>
     </div>

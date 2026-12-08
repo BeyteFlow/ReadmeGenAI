@@ -15,7 +15,7 @@ export default function NotFound() {
         <>
           Lost in the
           <br />
-          <span className="text-paper/30">codebase.</span>
+          <span className="text-paper/55">codebase.</span>
         </>
       }
       lede="The page you're looking for doesn't exist. It might have been moved, deleted, or the repository was never initialized."

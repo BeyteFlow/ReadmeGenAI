@@ -73,7 +73,7 @@ export const Marquee = () => (
     className="border-b-2 border-paper/20"
   >
     <div className="flex items-stretch bg-ink-2 py-3">
-      <span className="label hidden shrink-0 border-r-2 border-paper/20 px-4 text-paper/35 sm:flex sm:items-center">
+      <span className="label hidden shrink-0 border-r-2 border-paper/20 px-4 text-paper/55 sm:flex sm:items-center">
         Reads
       </span>
       <div className="marquee-mask flex-1 overflow-hidden">
@@ -85,7 +85,7 @@ export const Marquee = () => (
     </div>
 
     <div className="flex items-stretch border-t-2 border-paper/20 bg-paper py-3">
-      <span className="label hidden shrink-0 border-r-2 border-ink/25 px-4 text-ink/45 sm:flex sm:items-center">
+      <span className="label hidden shrink-0 border-r-2 border-ink/25 px-4 text-ink/65 sm:flex sm:items-center">
         Writes
       </span>
       <div className="marquee-mask flex-1 overflow-hidden">

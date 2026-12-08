@@ -33,7 +33,7 @@ export const Navbar = ({
             <a
               key={link.name}
               href={link.href}
-              className="label border-2 border-transparent px-3 py-2 text-paper/50 transition-colors hover:border-paper/25 hover:text-paper"
+              className="label border-2 border-transparent px-3 py-2 text-paper/55 transition-colors hover:border-paper/25 hover:text-paper"
             >
               {link.name}
             </a>
