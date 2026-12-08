@@ -61,7 +61,7 @@ export const Footer = () => (
         <div className="flex gap-12 sm:gap-20">
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="label text-paper/55">{column.title}</h3>
+              <h2 className="label text-paper/55">{column.title}</h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.name}>
