@@ -89,14 +89,14 @@ export const StatusPage = ({
             <span className="h-2.5 w-2.5 border border-paper/30 bg-paper/20" />
             <span className="h-2.5 w-2.5 border border-lime bg-lime" />
           </div>
-          <span className="label text-paper/40">{log.title}</span>
+          <span className="label text-paper/55">{log.title}</span>
         </div>
 
         <div className="space-y-2 p-4 font-mono text-[12px] leading-relaxed md:p-5">
           <p className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-lime">➜</span>
             <span>
-              {log.command} <span className="text-paper/30">--current</span>
+              {log.command} <span className="text-paper/55">--current</span>
             </span>
           </p>
           {log.lines.map((line) => (

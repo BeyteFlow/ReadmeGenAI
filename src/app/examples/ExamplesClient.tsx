@@ -342,7 +342,7 @@ export default function ExamplesClient() {
             <>
               See the README
               <br />
-              <span className="text-paper/35">structure</span>
+              <span className="text-paper/55">structure</span>
               <br />
               it produces.
             </>
@@ -353,8 +353,8 @@ export default function ExamplesClient() {
         <section className="border-b-2 border-paper/20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
-              <span className="label text-paper/45">Six project types</span>
-              <span className="label max-w-[46ch] text-paper/25">
+              <span className="label text-paper/55">Six project types</span>
+              <span className="label max-w-[46ch] text-paper/55">
                 Sample output shown to illustrate format. Repo names and stars
                 are real; the markdown is a section layout, not a generation.
               </span>
@@ -398,11 +398,11 @@ export default function ExamplesClient() {
                     href={`https://github.com/${example.repo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex w-fit items-center gap-2 font-mono text-[11px] text-paper/45 transition-colors hover:text-paper group-hover:text-ink/60 group-hover:hover:text-ink"
+                    className="mt-2 inline-flex w-fit items-center gap-2 font-mono text-[11px] text-paper/55 transition-colors hover:text-paper group-hover:text-ink/60 group-hover:hover:text-ink"
                   >
                     <Github size={12} className="shrink-0" />
                     {example.repo}
-                    <span className="text-paper/30 group-hover:text-ink/40">
+                    <span className="text-paper/55 group-hover:text-ink/65">
                       · {formatStars(example.stars)} stars
                     </span>
                   </a>
@@ -415,7 +415,7 @@ export default function ExamplesClient() {
                     {example.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="label border border-paper/20 px-2 py-1 text-paper/45 group-hover:border-ink/20 group-hover:text-ink/50"
+                        className="label border border-paper/20 px-2 py-1 text-paper/55 group-hover:border-ink/20 group-hover:text-ink/65"
                       >
                         {tag}
                       </span>
@@ -439,10 +439,10 @@ export default function ExamplesClient() {
         <section className="border-b-2 border-paper/20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
             <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
-              <span className="label text-paper/45">
+              <span className="label text-paper/55">
                 What changes between project types
               </span>
-              <span className="label text-paper/25">04 notes</span>
+              <span className="label text-paper/55">04 notes</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2">
@@ -510,7 +510,7 @@ export default function ExamplesClient() {
               aria-label={`Sample README for ${preview.repo}`}
             >
               <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 px-4 py-3">
-                <span className="label text-paper/50">
+                <span className="label text-paper/55">
                   sample_readme.md · {preview.repo}
                 </span>
                 <div className="flex items-center gap-1">

@@ -25,7 +25,7 @@ export const Hero = () => (
         <span className="label border-2 border-paper/30 px-2 py-1.5 text-paper/60">
           <span className="text-lime">[01]</span> AI documentation engine
         </span>
-        <span className="label hidden text-paper/30 sm:block">
+        <span className="label hidden text-paper/55 sm:block">
           reads public repos — writes markdown
         </span>
       </div>
@@ -87,7 +87,7 @@ export const Hero = () => (
                 <dt className="font-mono text-base font-bold leading-none">
                   {fact.value}
                 </dt>
-                <dd className="label mt-2 text-paper/40">{fact.label}</dd>
+                <dd className="label mt-2 text-paper/55">{fact.label}</dd>
               </div>
             ))}
           </dl>
@@ -105,13 +105,13 @@ export const Hero = () => (
           className="press group flex flex-col overflow-hidden border-2 border-lime bg-paper text-ink shadow-[10px_10px_0_0_var(--lime)] sm:flex-row sm:items-stretch"
         >
           <div className="flex flex-1 items-center gap-2 px-4 py-4">
-            <Github size={16} className="shrink-0 text-ink/50" />
-            <span className="label shrink-0 text-ink/50">github.com/</span>
+            <Github size={16} className="shrink-0 text-ink/65" />
+            <span className="label shrink-0 text-ink/65">github.com/</span>
             <span className="truncate font-mono text-sm font-medium">
               BeyteFlow/ReadmeGenAI
             </span>
             <span className="caret ml-0.5 inline-block h-4 w-[8px] shrink-0 bg-accent" />
-            <span className="label ml-auto hidden shrink-0 text-ink/40 lg:block">
+            <span className="label ml-auto hidden shrink-0 text-ink/65 lg:block">
               enter ↵
             </span>
             <span className="label hidden shrink-0 border-2 border-ink/30 px-1.5 py-1 text-ink/60 sm:block">
@@ -123,7 +123,7 @@ export const Hero = () => (
             <ArrowUpRight size={14} />
           </span>
         </Link>
-        <p className="label pb-4 pt-5 text-paper/30">
+        <p className="label pb-4 pt-5 text-paper/55">
           No signup · any public repo · plain markdown out
         </p>
       </div>

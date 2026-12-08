@@ -17,7 +17,7 @@ export default function Unauthorized() {
         <>
           Identity check
           <br />
-          <span className="text-paper/30">failed.</span>
+          <span className="text-paper/55">failed.</span>
         </>
       }
       lede="You need to sign in before accessing this area. Authenticate with GitHub to continue where you left off."

@@ -36,7 +36,7 @@ export default function App({ error, reset }: ErrorProps) {
         <>
           Something went
           <br />
-          <span className="text-paper/30">wrong.</span>
+          <span className="text-paper/55">wrong.</span>
         </>
       }
       lede="An unexpected error occurred during the generation process. The codebase stays secure; the current operation was halted."

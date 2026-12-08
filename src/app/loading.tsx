@@ -28,7 +28,7 @@ export default function Loading() {
         <p className="mt-8 text-[clamp(2.6rem,8vw,5.6rem)] font-black uppercase leading-[0.82] tracking-[-0.05em]">
           Assembling
           <br />
-          <span className="text-paper/30">the page.</span>
+          <span className="text-paper/55">the page.</span>
         </p>
 
         <div className="mt-8 flex w-full max-w-md gap-1.5">
@@ -41,7 +41,7 @@ export default function Loading() {
           ))}
         </div>
 
-        <p className="label mt-6 text-paper/40">
+        <p className="label mt-6 text-paper/55">
           Synchronizing with core.engine
         </p>
       </div>

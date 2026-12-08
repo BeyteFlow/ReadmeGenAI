@@ -198,7 +198,7 @@ export default function GeneratePageClient({ repoSlug }: GeneratePageProps) {
               <span className="label border-2 border-paper/25 px-2 py-1.5 text-lime">
                 [01] Generate
               </span>
-              <span className="label text-paper/35">
+              <span className="label text-paper/55">
                 Public repos · no account required
               </span>
             </div>
@@ -214,7 +214,7 @@ export default function GeneratePageClient({ repoSlug }: GeneratePageProps) {
               <p
                 data-enter
                 style={{ "--enter-delay": "180ms" } as React.CSSProperties}
-                className="mt-4 max-w-[54ch] text-[13px] leading-relaxed text-paper/50"
+                className="mt-4 max-w-[54ch] text-[13px] leading-relaxed text-paper/55"
               >
                 Paste a public GitHub URL. It reads the repo, detects the stack
                 and writes the markdown — usually in about four seconds.

@@ -34,7 +34,7 @@ export const PageHeader = ({
         <span className="label border-2 border-paper/25 px-2 py-1.5 text-lime">
           [{index}] {label}
         </span>
-        {meta ? <span className="label text-paper/35">{meta}</span> : null}
+        {meta ? <span className="label text-paper/55">{meta}</span> : null}
       </div>
 
       <div className="grid grid-cols-1 gap-8 py-14 md:grid-cols-12 md:py-20">

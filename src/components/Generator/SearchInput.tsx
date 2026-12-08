@@ -91,7 +91,7 @@ export const SearchInput = ({
         className="flex flex-col border-2 border-paper bg-paper text-ink shadow-[8px_8px_0_0_var(--lime)] md:flex-row md:items-stretch"
       >
         <label className="flex flex-1 items-center gap-3 px-4 md:px-5">
-          <Github size={18} className="shrink-0 text-ink/40" />
+          <Github size={18} className="shrink-0 text-ink/65" />
           <span className="sr-only">GitHub repository URL</span>
           <input
             type="text"
@@ -113,7 +113,7 @@ export const SearchInput = ({
             placeholder="https://github.com/username/repo"
             aria-label={ariaLabel}
             aria-invalid={Boolean(error)}
-            className="w-full bg-transparent py-5 font-mono text-[13px] text-ink placeholder:text-ink/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="w-full bg-transparent py-5 font-mono text-[13px] text-ink placeholder:text-ink/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           />
         </label>
 

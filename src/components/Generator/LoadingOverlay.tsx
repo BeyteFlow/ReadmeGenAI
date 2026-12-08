@@ -77,7 +77,7 @@ export default function LoadingOverlay() {
               <span className="h-2.5 w-2.5 border border-paper/30 bg-paper/20" />
               <span className="h-2.5 w-2.5 border border-lime bg-lime" />
             </div>
-            <span className="label flex items-center gap-2 text-paper/40">
+            <span className="label flex items-center gap-2 text-paper/55">
               <Terminal size={11} />
               runtime status
             </span>
@@ -134,8 +134,8 @@ export default function LoadingOverlay() {
               <Cpu size={14} />
             </span>
             <div>
-              <h4 className="label text-paper/45">Pro tip</h4>
-              <p className="mt-1 text-[11px] text-paper/50">
+              <h4 className="label text-paper/55">Pro tip</h4>
+              <p className="mt-1 text-[11px] text-paper/55">
                 Add a .readmegenai config for custom styles.
               </p>
             </div>
@@ -145,8 +145,8 @@ export default function LoadingOverlay() {
               <Code2 size={14} />
             </span>
             <div>
-              <h4 className="label text-paper/45">Integration</h4>
-              <p className="mt-1 text-[11px] text-paper/50">
+              <h4 className="label text-paper/55">Integration</h4>
+              <p className="mt-1 text-[11px] text-paper/55">
                 Supports JS, Python, Go, and Rust natively.
               </p>
             </div>

@@ -18,8 +18,8 @@ export const FAQ = () => {
     <section className="bg-paper text-ink">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4 border-b-2 border-ink/20 py-4">
-          <h2 className="label text-ink/50">Questions</h2>
-          <span className="label text-ink/30">Asked before signing in</span>
+          <h2 className="label text-ink/65">Questions</h2>
+          <span className="label text-ink/65">Asked before signing in</span>
         </div>
 
         <div className="grid grid-cols-1 gap-0 py-10 md:py-14">
@@ -44,7 +44,7 @@ export const FAQ = () => {
             </article>
           ))}
 
-          <p className="pt-6 text-[13px] text-ink/45">
+          <p className="pt-6 text-[13px] text-ink/65">
             Still stuck?{" "}
             <a
               href="https://github.com/BeyteFlow/ReadmeGenAI/issues"

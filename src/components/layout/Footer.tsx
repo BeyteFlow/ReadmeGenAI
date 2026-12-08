@@ -43,7 +43,7 @@ export const Footer = () => (
               Readme<span className="text-accent">Gen</span>AI
             </span>
           </Link>
-          <p className="mt-5 text-sm leading-relaxed text-paper/45">
+          <p className="mt-5 text-sm leading-relaxed text-paper/55">
             An AI README generator for GitHub. Reads the repo, writes the
             markdown, gets out of the way.
           </p>
@@ -61,7 +61,7 @@ export const Footer = () => (
         <div className="flex gap-12 sm:gap-20">
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="label text-paper/30">{column.title}</h3>
+              <h3 className="label text-paper/55">{column.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.name}>
@@ -83,10 +83,10 @@ export const Footer = () => (
       </div>
 
       <div className="flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <span className="label text-paper/30">
+        <span className="label text-paper/55">
           © 2026 ReadmeGenAI — built for people who ship
         </span>
-        <span className="label text-paper/25">Next.js · Gemini · Octokit</span>
+        <span className="label text-paper/55">Next.js · Gemini · Octokit</span>
       </div>
     </div>
   </footer>

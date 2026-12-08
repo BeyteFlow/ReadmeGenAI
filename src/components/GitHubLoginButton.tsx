@@ -56,7 +56,7 @@ export default function GitHubLoginButton({
         <span>{compact ? "Login" : "Login with GitHub"}</span>
       </button>
       {showScopeNote && (
-        <p className="max-w-[240px] text-right font-mono text-[10px] leading-relaxed text-paper/35 sm:text-left">
+        <p className="max-w-[240px] text-right font-mono text-[10px] leading-relaxed text-paper/55 sm:text-left">
           We request GitHub&apos;s &ldquo;repo&rdquo; scope to read private repo
           contents for README generation.
         </p>

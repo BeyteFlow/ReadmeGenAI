@@ -56,8 +56,8 @@ export const CTA = () => (
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink/25 py-4">
-        <span className="label text-ink/50">readme.md</span>
-        <span className="label flex items-center gap-2 text-ink/50">
+        <span className="label text-ink/65">readme.md</span>
+        <span className="label flex items-center gap-2 text-ink/65">
           <span className="h-2 w-2 bg-ink" />
           Gemini 3 Flash · Octokit
         </span>

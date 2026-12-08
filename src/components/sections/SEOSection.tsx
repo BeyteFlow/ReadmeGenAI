@@ -48,7 +48,7 @@ export const SEOSection = () => (
           <h2 className="mt-5 max-w-[18ch] text-3xl font-black uppercase leading-[0.94] tracking-[-0.03em] sm:text-4xl">
             Why use an AI README generator?
           </h2>
-          <p className="label mt-5 text-ink/45">Field notes for maintainers</p>
+          <p className="label mt-5 text-ink/65">Field notes for maintainers</p>
 
           <ul className="mt-8 hidden max-w-[24ch] border-2 border-ink/20 p-4 md:block">
             {[
@@ -109,7 +109,7 @@ export const SEOSection = () => (
               </h3>
               <ArrowUpRight
                 size={15}
-                className="mt-0.5 shrink-0 text-ink/30 transition-colors group-hover:text-accent"
+                className="mt-0.5 shrink-0 text-ink/65 transition-colors group-hover:text-accent"
               />
             </div>
             <p className="max-w-[48ch] text-sm leading-relaxed text-ink/65">

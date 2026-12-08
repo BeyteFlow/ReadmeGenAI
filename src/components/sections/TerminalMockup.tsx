@@ -8,7 +8,7 @@ export const TerminalMockup = () => (
         <div className="h-2.5 w-2.5 bg-paper/30" />
         <div className="h-2.5 w-2.5 bg-lime" />
       </div>
-      <div className="label text-paper/30">bash — readme-generator</div>
+      <div className="label text-paper/55">bash — readme-generator</div>
     </div>
 
     <div className="p-6 text-left font-mono text-xs leading-relaxed sm:p-8 sm:text-sm">
@@ -22,9 +22,9 @@ export const TerminalMockup = () => (
           <span className="caret inline-block h-2 w-2 bg-accent" />
           Analyzing codebase...
         </p>
-        <p className="text-paper/40">✓ Detected Next.js 16 &amp; TailwindCSS</p>
-        <p className="text-paper/40">✓ Parsed 14 API endpoints</p>
-        <p className="text-paper/40">
+        <p className="text-paper/55">✓ Detected Next.js 16 &amp; TailwindCSS</p>
+        <p className="text-paper/55">✓ Parsed 14 API endpoints</p>
+        <p className="text-paper/55">
           ✓ Metadata successfully pulled from Octokit
         </p>
       </div>
