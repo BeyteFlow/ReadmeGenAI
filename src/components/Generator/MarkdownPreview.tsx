@@ -36,8 +36,15 @@ export const MarkdownPreview = ({ content }: { content: string }) => {
 
   if (!content) return null;
 
+  const tabClass = (active: boolean) =>
+    `press border-2 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] ${
+      active
+        ? "border-ink bg-ink text-lime"
+        : "border-ink/25 text-ink/50 hover:border-ink hover:text-ink"
+    }`;
+
   return (
-    <div className="mt-12 w-full max-w-4xl mx-auto border border-zinc-800 rounded-xl bg-zinc-950 overflow-hidden shadow-2xl">
+    <div className="mt-12 w-full border-2 border-paper bg-paper text-ink shadow-[8px_8px_0_0_var(--lime)]">
       <style jsx global>{`
         /* Fix for centered HTML in Markdown */
         .preview-content [align="center"] {
@@ -52,108 +59,151 @@ export const MarkdownPreview = ({ content }: { content: string }) => {
 
         /* Typography */
         .preview-content h1 {
-          font-size: 2.25rem;
-          font-weight: 700;
+          font-size: 1.9rem;
+          font-weight: 900;
+          text-transform: uppercase;
+          letter-spacing: -0.03em;
           margin-bottom: 1.5rem;
-          color: white;
-          border-bottom: 1px solid #27272a;
-          padding-bottom: 0.5rem;
+          padding-bottom: 0.6rem;
+          color: var(--ink);
+          border-bottom: 2px solid rgba(12, 12, 10, 0.2);
         }
         .preview-content h2 {
-          font-size: 1.5rem;
-          font-weight: 600;
+          font-size: 1rem;
+          font-weight: 900;
+          text-transform: uppercase;
+          letter-spacing: 0.02em;
           margin-top: 2rem;
-          margin-bottom: 1rem;
-          color: #e4e4e7;
+          margin-bottom: 0.75rem;
+          color: var(--ink);
         }
         .preview-content h3 {
-          font-size: 1.25rem;
-          font-weight: 500;
+          font-size: 0.85rem;
+          font-weight: 700;
           margin-top: 1.5rem;
-          color: #d4d4d8;
+          margin-bottom: 0.5rem;
+          color: rgba(12, 12, 10, 0.8);
         }
         .preview-content p {
-          margin-bottom: 1.25rem;
-          color: #a1a1aa;
+          margin-bottom: 1.1rem;
+          color: rgba(12, 12, 10, 0.68);
           line-height: 1.7;
+          font-size: 0.9rem;
         }
         .preview-content ul {
-          list-style-type: disc;
-          margin-left: 1.5rem;
-          margin-bottom: 1.25rem;
-          color: #a1a1aa;
+          list-style-type: square;
+          margin-left: 1.3rem;
+          margin-bottom: 1.1rem;
+          color: rgba(12, 12, 10, 0.68);
+          font-size: 0.9rem;
+        }
+        .preview-content li {
+          margin-bottom: 0.35rem;
+        }
+        .preview-content a {
+          color: var(--ink);
+          text-decoration: underline;
+          text-decoration-thickness: 2px;
+          text-underline-offset: 3px;
         }
         .preview-content table {
           width: 100%;
           border-collapse: collapse;
           margin: 1.5rem 0;
-          font-size: 0.875rem;
+          font-size: 0.8rem;
         }
         .preview-content th {
-          background: #18181b;
-          padding: 0.75rem;
+          background: var(--ink);
+          color: var(--paper);
+          padding: 0.6rem 0.75rem;
           text-align: left;
-          border: 1px solid #27272a;
-          color: white;
+          font-family: var(--font-geist-mono), monospace;
+          font-size: 0.65rem;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
         }
         .preview-content td {
-          padding: 0.75rem;
-          border: 1px solid #27272a;
-          color: #a1a1aa;
+          padding: 0.6rem 0.75rem;
+          border-bottom: 1px solid rgba(12, 12, 10, 0.15);
+          color: rgba(12, 12, 10, 0.7);
+        }
+        .preview-content pre {
+          background: var(--ink);
+          color: var(--lime);
+          padding: 1rem;
+          overflow-x: auto;
+          margin-bottom: 1.2rem;
+          font-size: 0.78rem;
+          line-height: 1.65;
+        }
+        .preview-content pre code {
+          background: transparent;
+          color: inherit;
+          padding: 0;
         }
         .preview-content code {
-          background: #27272a;
-          padding: 0.2rem 0.4rem;
-          border-radius: 4px;
-          color: #34d399;
-          font-family: monospace;
+          background: rgba(12, 12, 10, 0.08);
+          padding: 0.15rem 0.35rem;
+          color: var(--ink);
+          font-family: var(--font-geist-mono), monospace;
+          font-size: 0.82em;
+        }
+        .preview-content blockquote {
+          border-left: 4px solid var(--ink);
+          padding-left: 1rem;
+          margin-bottom: 1.2rem;
+          color: rgba(12, 12, 10, 0.7);
+        }
+        .preview-content hr {
+          border: 0;
+          border-top: 2px solid rgba(12, 12, 10, 0.2);
+          margin: 2rem 0;
+        }
+        .preview-content img {
+          max-width: 100%;
         }
       `}</style>
 
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-zinc-900/50 border-b border-zinc-800">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 text-zinc-500 text-xs font-mono">
-            <FileCode size={14} />
-            <span>README.md</span>
-          </div>
-          <div className="flex p-1 bg-black rounded-lg border border-zinc-800">
-            <button
-              onClick={() => setView("preview")}
-              className={`px-3 py-1 text-xs rounded-md transition ${view === "preview" ? "bg-zinc-800 text-white" : "text-zinc-500"}`}
-            >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink/20 px-4 py-3">
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-2 border-2 border-ink/25 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/60">
+            <FileCode size={12} /> readme.md
+          </span>
+          <div className="flex">
+            <button onClick={() => setView("preview")} className={tabClass(view === "preview")}>
               Preview
             </button>
             <button
               onClick={() => setView("code")}
-              className={`px-3 py-1 text-xs rounded-md transition ${view === "code" ? "bg-zinc-800 text-white" : "text-zinc-500"}`}
+              className={`${tabClass(view === "code")} -ml-0.5`}
             >
               Code
             </button>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <button
             onClick={handleCopy}
-            className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-2"
+            className="press flex items-center gap-2 border-2 border-ink/25 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60 hover:border-ink hover:text-ink"
           >
-            {copied ? <Check size={14} /> : <Copy size={14} />}
+            {copied ? <Check size={12} /> : <Copy size={12} />}
             {copied ? "Copied" : "Copy"}
           </button>
           <button
             onClick={handleDownload}
-            className="text-xs text-zinc-400 hover:text-white flex items-center gap-2"
+            className="press flex items-center gap-2 border-2 border-ink/25 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60 hover:border-ink hover:text-ink"
           >
-            <Download size={14} />
+            <Download size={12} />
             Download
           </button>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-6 md:p-10 min-h-100">
+      <div className="min-h-[22rem] p-5 md:p-8">
         {view === "code" ? (
-          <pre className="text-zinc-500 font-mono text-xs whitespace-pre-wrap leading-relaxed">
+          <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-ink/70">
             {content}
           </pre>
         ) : (

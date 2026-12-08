@@ -5,74 +5,58 @@ import { Github, FileText, Zap, Download } from "lucide-react";
 export const QuickStart = () => {
   const steps = [
     {
-      icon: <Github size={24} className="text-lime" />,
+      icon: <Github size={16} />,
       title: "Connect GitHub",
-      desc: "Sign in with your GitHub account to access your repositories",
-      step: 1,
-      accent: "text-lime",
+      desc: "Sign in with your GitHub account to access your repositories.",
     },
     {
-      icon: <FileText size={24} className="text-emerald-400" />,
-      title: "Select Repository",
-      desc: "Choose a repository or paste a GitHub URL to analyze",
-      step: 2,
-      accent: "text-emerald-400",
+      icon: <FileText size={16} />,
+      title: "Select repository",
+      desc: "Choose a repository, or paste any public GitHub URL.",
     },
     {
-      icon: <Zap size={24} className="text-amber-400" />,
+      icon: <Zap size={16} />,
       title: "Generate README",
-      desc: "Let our AI analyze your project and create documentation",
-      step: 3,
-      accent: "text-amber-400",
+      desc: "The AI reads your stack and writes the sections that fit it.",
     },
     {
-      icon: <Download size={24} className="text-pink-400" />,
-      title: "Download & Use",
-      desc: "Download your README and add it to your repository",
-      step: 4,
-      accent: "text-pink-400",
+      icon: <Download size={16} />,
+      title: "Download & use",
+      desc: "Copy the markdown, commit it, get on with your day.",
     },
   ];
 
   return (
-    <section className="py-24 bg-black">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4 text-white">
-            Quick Start Guide
-          </h2>
-          <p className="text-zinc-400 text-lg">
-            Get up and running in just 4 simple steps
-          </p>
+    <section className="border-b-2 border-paper/20">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
+          <span className="label text-paper/45">Quick start</span>
+          <span className="label text-paper/25">4 steps · about 2 minutes</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <div
-              key={i}
-              className="relative p-8 rounded-none bg-zinc-950 border border-white/5
-                         transition-all duration-300
-                         hover:-translate-y-1
-                         hover:border-white/20
-                         hover:bg-zinc-900/40"
+            <article
+              key={s.title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 55}ms` } as React.CSSProperties}
+              className="group border-b-2 border-paper/20 p-6 transition-colors duration-200 hover:bg-paper hover:text-ink md:p-8 lg:border-r-2 lg:last:border-r-0"
             >
-              <div className="flex flex-col items-center text-center">
-                <div className="relative mb-8">
-                  <div className="w-16 h-16 rounded-none bg-white/5 flex items-center justify-center transition-transform duration-300 hover:scale-110">
-                    {s.icon}
-                  </div>
-                  <div
-                    className={`absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-black border border-white/10 text-[10px] font-bold ${s.accent}`}
-                  >
-                    STEP {s.step}
-                  </div>
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-white">{s.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  {s.desc}
-                </p>
+              <div className="flex items-start justify-between gap-4">
+                <span className="text-[2.2rem] font-black leading-none tracking-[-0.04em]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center border-2 border-paper/25 text-lime transition-colors group-hover:border-ink group-hover:text-ink">
+                  {s.icon}
+                </span>
               </div>
-            </div>
+              <h3 className="mt-8 text-[13px] font-black uppercase tracking-[0.02em]">
+                {s.title}
+              </h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-paper/55 group-hover:text-ink/65">
+                {s.desc}
+              </p>
+            </article>
           ))}
         </div>
       </div>

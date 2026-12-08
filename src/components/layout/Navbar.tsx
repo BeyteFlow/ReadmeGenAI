@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Menu, X, Github, Star } from "lucide-react";
 import { Button } from "../ui/Button";
@@ -11,23 +11,9 @@ export const Navbar = ({
   links: { name: string; href: string }[];
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
-    <nav
-      className={`fixed top-0 z-50 w-full border-b-2 transition-colors duration-200 ${
-        scrolled
-          ? "border-paper/20 bg-ink/95 backdrop-blur-sm"
-          : "border-transparent bg-transparent"
-      }`}
-    >
+    <nav className="fixed top-0 z-50 w-full border-b-2 border-paper/20 bg-ink">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6">
         <Link
           href="/"

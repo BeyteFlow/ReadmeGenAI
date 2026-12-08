@@ -1,13 +1,12 @@
 "use client";
 import React from "react";
-import { Rocket, Settings, HelpCircle, CheckCircle2 } from "lucide-react";
+import { Rocket, Settings, HelpCircle } from "lucide-react";
 
 export const DocSections = () => {
   const sections = [
     {
-      title: "Getting Started",
-      icon: <Rocket size={24} className="text-lime" />,
-      accentColor: "text-lime",
+      title: "Getting started",
+      icon: <Rocket size={16} />,
       items: [
         "Sign in via GitHub OAuth",
         "Paste repository SSH or HTTPS URL",
@@ -17,8 +16,7 @@ export const DocSections = () => {
     },
     {
       title: "Configuration",
-      icon: <Settings size={24} className="text-amber-400" />,
-      accentColor: "text-amber-400",
+      icon: <Settings size={16} />,
       items: [
         "Custom prompt engineering",
         "Toggle badge visibility",
@@ -28,8 +26,7 @@ export const DocSections = () => {
     },
     {
       title: "Troubleshooting",
-      icon: <HelpCircle size={24} className="text-purple-400" />,
-      accentColor: "text-purple-400",
+      icon: <HelpCircle size={16} />,
       items: [
         "API rate limit handling",
         "Private repo access guides",
@@ -40,44 +37,45 @@ export const DocSections = () => {
   ];
 
   return (
-    <section className="py-24 bg-black">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4 text-white">
-            Documentation Sections
-          </h2>
-          <p className="text-zinc-400 text-lg">
-            Everything you need to master your workflow
-          </p>
+    <section className="border-b-2 border-paper/20">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
+          <span className="label text-paper/45">Reference</span>
+          <span className="label text-paper/25">Everything you need</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3">
           {sections.map((section, i) => (
-            <div
-              key={i}
-              className="p-10 rounded-none bg-zinc-950 border border-white/5 transition-all duration-300 group hover:border-lime/30"
+            <article
+              key={section.title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}
+              className="group grid grid-rows-[auto_1fr] border-b-2 border-paper/20 p-6 transition-colors duration-200 hover:bg-paper hover:text-ink md:border-b-0 md:border-r-2 md:border-paper/20 md:p-8 md:last:border-r-0"
             >
-              <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                {section.icon}
-              </div>
-              <h3 className="text-2xl font-bold mb-6 text-white">
-                {section.title}
-              </h3>
-              <ul className="space-y-4">
-                {section.items.map((item, idx) => (
+              <header className="flex items-center gap-3 border-b-2 border-paper/15 pb-4 group-hover:border-ink/20">
+                <span className="flex h-9 w-9 items-center justify-center border-2 border-paper/25 text-lime transition-colors group-hover:border-ink group-hover:text-ink">
+                  {section.icon}
+                </span>
+                <h3 className="text-[13px] font-black uppercase tracking-[0.02em]">
+                  {section.title}
+                </h3>
+                <span className="label ml-auto text-paper/25 group-hover:text-ink/30">
+                  0{i + 1}
+                </span>
+              </header>
+
+              <ul className="mt-4 divide-y divide-paper/10 group-hover:divide-ink/15">
+                {section.items.map((item) => (
                   <li
-                    key={idx}
-                    className="flex items-start gap-3 text-zinc-400 text-sm leading-relaxed"
+                    key={item}
+                    className="flex items-baseline gap-3 py-2.5 text-[13px] leading-relaxed text-paper/60 group-hover:text-ink/70"
                   >
-                    <CheckCircle2
-                      size={18}
-                      className={`${section.accentColor} shrink-0 mt-0.5`}
-                    />
-                    <span>{item}</span>
+                    <span className="text-accent group-hover:text-ink">✕</span>
+                    {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </article>
           ))}
         </div>
       </div>

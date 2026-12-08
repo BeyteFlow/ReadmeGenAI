@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { QuickStart } from "@/components/docs/QuickStart";
 import { DocSections } from "@/components/docs/DocSections";
 import { FAQ } from "@/components/docs/FAQ";
@@ -67,7 +68,7 @@ const breadcrumbJsonLd = {
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-black text-white relative">
+    <div className="min-h-screen bg-ink text-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -76,28 +77,28 @@ export default function DocsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       <Navbar links={navLinks} />
 
-      <main className="relative z-10 pt-32 pb-20">
-        <header className="text-center max-w-4xl mx-auto px-4 mb-24">
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">
-            Documentation <br />
-            <span className="bg-clip-text text-transparent bg-linear-to-b from-white to-white/40">
-              at your fingertips.
-            </span>
-          </h1>
-          <p className="text-zinc-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-            Everything you need to know about ReadmeGenAI. From quick start
-            guides to advanced configuration, we&apos;ve got you covered.
-          </p>
-        </header>
+      <main>
+        <PageHeader
+          index="04"
+          label="Docs"
+          meta="Read this first"
+          title={
+            <>
+              Documentation,
+              <br />
+              <span className="text-paper/35">at your</span>
+              <br />
+              fingertips.
+            </>
+          }
+          lede="Everything you need to know about ReadmeGenAI — from the two-minute quick start to configuration, troubleshooting and the questions people ask before signing in."
+        />
 
-        <div className="space-y-8">
-          <QuickStart />
-          <DocSections />
-          <FAQ />
-        </div>
+        <QuickStart />
+        <DocSections />
+        <FAQ />
       </main>
 
       <Footer />

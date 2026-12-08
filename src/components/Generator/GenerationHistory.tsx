@@ -48,37 +48,37 @@ export const GenerationHistory = ({
   };
 
   return (
-    <div className="w-full rounded-none border border-white/10 bg-zinc-900/40 backdrop-blur-xl overflow-hidden">
-      <div className="flex items-center justify-between gap-4 px-4 py-3">
+    <div className="w-full border-2 border-paper/25">
+      <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 px-4 py-3">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          className="flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
+          className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
         >
-          <History size={16} className="text-lime" />
+          <History size={14} className="text-lime" />
           Recent generations
-          <span className="text-xs text-zinc-500">({entries.length})</span>
+          <span className="text-paper/35">({entries.length})</span>
           <ChevronDown
-            size={14}
+            size={13}
             className={`transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
 
         {confirmClear ? (
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-zinc-400">Clear all?</span>
+          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
+            <span className="text-paper/45">Clear all?</span>
             <button
               type="button"
               onClick={handleClear}
-              className="font-semibold text-red-400 transition-colors hover:text-red-300"
+              className="font-bold text-accent hover:text-paper"
             >
               Yes
             </button>
             <button
               type="button"
               onClick={() => setConfirmClear(false)}
-              className="text-zinc-400 transition-colors hover:text-white"
+              className="text-paper/50 hover:text-paper"
             >
               No
             </button>
@@ -87,42 +87,60 @@ export const GenerationHistory = ({
           <button
             type="button"
             onClick={handleClear}
-            className="flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-red-400"
+            className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/35 transition-colors hover:text-accent"
           >
-            <Trash2 size={14} />
+            <Trash2 size={12} />
             Clear history
           </button>
         )}
       </div>
 
       {open && (
-        <ul className="divide-y divide-white/5 border-t border-white/10">
+        <ul className="divide-y-2 divide-paper/10">
           {entries.map((entry) => {
             const isActive = entry.id === activeEntryId;
             return (
-              <li key={entry.id} className="group flex items-center">
+              <li
+                key={entry.id}
+                className={`group flex items-center ${isActive ? "bg-lime text-ink" : ""}`}
+              >
                 <button
                   type="button"
                   onClick={() => {
                     setOpen(false);
                     onRestore(entry);
                   }}
-                  className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/5 ${
-                    isActive ? "bg-lime/10" : ""
+                  className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left transition-colors ${
+                    isActive
+                      ? "text-ink"
+                      : "text-paper/70 hover:bg-paper hover:text-ink"
                   }`}
                 >
-                  <RotateCcw size={14} className="shrink-0 text-zinc-500" />
+                  <RotateCcw
+                    size={13}
+                    className={`shrink-0 ${isActive ? "text-ink" : "text-paper/35 group-hover:text-ink/50"}`}
+                  />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-mono text-xs text-zinc-200">
+                    <span className="block truncate font-mono text-[11px]">
                       {entry.url}
                     </span>
-                    <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-zinc-500">
-                      <Clock size={11} />
+                    <span
+                      className={`mt-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                        isActive ? "text-ink/60" : "text-paper/35 group-hover:text-ink/45"
+                      }`}
+                    >
+                      <Clock size={10} />
                       {formatRelativeTime(entry.createdAt)}
                       <span className="sr-only">generated</span>
                     </span>
                   </span>
-                  <span className="shrink-0 rounded-full border border-white/10 px-2 py-0.5 text-[10px] text-zinc-400">
+                  <span
+                    className={`shrink-0 border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${
+                      isActive
+                        ? "border-ink/30 text-ink/70"
+                        : "border-paper/20 text-paper/45 group-hover:border-ink/25 group-hover:text-ink/50"
+                    }`}
+                  >
                     {entry.language}
                   </span>
                 </button>
@@ -131,9 +149,13 @@ export const GenerationHistory = ({
                   onClick={() => onDelete(entry.id)}
                   aria-label={`Delete generation for ${entry.url}`}
                   title="Delete generation"
-                  className="mr-4 shrink-0 rounded p-1.5 text-zinc-600 opacity-0 transition-colors hover:bg-red-500/10 hover:text-red-400 focus:opacity-100 group-hover:opacity-100"
+                  className={`mr-3 shrink-0 border-2 border-transparent p-1.5 opacity-0 transition-colors hover:text-accent focus:opacity-100 group-hover:opacity-100 ${
+                    isActive
+                      ? "text-ink/50"
+                      : "text-paper/40 hover:border-accent/40"
+                  }`}
                 >
-                  <Trash2 size={14} />
+                  <Trash2 size={13} />
                 </button>
               </li>
             );
@@ -141,8 +163,8 @@ export const GenerationHistory = ({
         </ul>
       )}
 
-      <p className="border-t border-white/10 px-4 py-2 text-[10px] text-zinc-600">
-        Saved only in this browser on this device.
+      <p className="border-t-2 border-paper/15 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper/30">
+        Saved only in this browser on this device
       </p>
     </div>
   );

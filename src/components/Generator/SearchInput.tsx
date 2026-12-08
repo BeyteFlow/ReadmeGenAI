@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { Loader2, Github, AlertCircle, ShieldAlert } from "lucide-react";
-import { Button } from "../ui/Button";
 import GitHubLoginButton from "../GitHubLoginButton";
 
 interface SearchInputProps {
@@ -82,16 +81,18 @@ export const SearchInput = ({
     }
   };
 
+  const isRateLimited =
+    serverErrorCode === "rate_limited" || serverErrorCode === "timeout";
+
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-4">
+    <div className="w-full space-y-4">
       <form
         onSubmit={handleSubmit}
-        className="relative group flex flex-col md:flex-row gap-4"
+        className="flex flex-col border-2 border-paper bg-paper text-ink shadow-[8px_8px_0_0_var(--lime)] md:flex-row md:items-stretch"
       >
-        <div className="relative flex-grow">
-          <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none text-gray-500 group-focus-within:text-lime transition-colors">
-            <Github size={20} />
-          </div>
+        <label className="flex flex-1 items-center gap-3 px-4 md:px-5">
+          <Github size={18} className="shrink-0 text-ink/40" />
+          <span className="sr-only">GitHub repository URL</span>
           <input
             type="text"
             value={url}
@@ -111,52 +112,51 @@ export const SearchInput = ({
             }}
             placeholder="https://github.com/username/repo"
             aria-label={ariaLabel}
-            className={`w-full bg-zinc-900/50 border ${
-              error ? "border-red-500/50" : "border-white/10"
-            } rounded-none py-6 pl-14 pr-4 text-white placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-lime/50 transition-all backdrop-blur-xl`}
+            aria-invalid={Boolean(error)}
+            className="w-full bg-transparent py-5 font-mono text-[13px] text-ink placeholder:text-ink/35 focus:outline-none"
           />
-        </div>
+        </label>
 
-        <div className="flex gap-4">
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            className="bg-zinc-900/50 border border-white/10 rounded-none px-6 py-6 text-white focus:outline-none focus:ring-2 focus:ring-lime/50 transition-all backdrop-blur-xl appearance-none cursor-pointer min-w-[140px]"
-          >
-            {languages.map((lang) => (
-              <option
-                key={lang}
-                value={lang}
-                className="bg-zinc-900 text-white"
-              >
-                {lang}
-              </option>
-            ))}
-          </select>
+        <div className="flex flex-col border-t-2 border-ink/20 sm:flex-row sm:items-stretch md:border-t-0 md:border-l-2">
+          <label className="flex items-center border-b-2 border-ink/20 sm:border-b-0 sm:border-r-2">
+            <span className="sr-only">Output language</span>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="w-full appearance-none bg-transparent px-4 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/70 focus:outline-none sm:min-w-[132px]"
+            >
+              {languages.map((lang) => (
+                <option key={lang} value={lang} className="bg-paper text-ink">
+                  {lang}
+                </option>
+              ))}
+            </select>
+          </label>
 
-          <Button
+          <button
             type="submit"
             disabled={isLoading || !url}
-            className="h-full px-8 shadow-lg shadow-lime/20 whitespace-nowrap"
+            className="press flex items-center justify-center gap-2 bg-ink px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-lime transition-colors hover:text-paper disabled:cursor-not-allowed disabled:opacity-45"
           >
             {isLoading ? (
-              <Loader2 className="animate-spin" size={18} />
+              <Loader2 className="animate-spin" size={16} />
             ) : (
               "Generate"
             )}
-          </Button>
+          </button>
         </div>
       </form>
+
       {privateRepoConsentRequired && (
-        <div className="rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-4 text-sm text-amber-100">
+        <div className="border-2 border-accent bg-accent/10 px-4 py-4 text-[12px]">
           <div className="flex items-start gap-3">
-            <ShieldAlert size={18} className="mt-0.5 shrink-0 text-amber-300" />
+            <ShieldAlert size={16} className="mt-0.5 shrink-0 text-accent" />
             <div className="space-y-3">
               <div>
-                <p className="font-semibold text-amber-50">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
                   Private repository confirmation required
                 </p>
-                <p className="mt-1 leading-relaxed text-amber-100/90">
+                <p className="mt-2 leading-relaxed text-paper/70">
                   To generate a README, we need to send this private
                   repository&apos;s metadata and top-level file list to the AI
                   model. Confirm below, then click Generate again.
@@ -164,7 +164,7 @@ export const SearchInput = ({
               </div>
               <label
                 htmlFor="private-repo-consent"
-                className="flex items-start gap-3 leading-relaxed"
+                className="flex items-start gap-3 leading-relaxed text-paper/70"
               >
                 <input
                   id="private-repo-consent"
@@ -174,7 +174,7 @@ export const SearchInput = ({
                     setAckPrivateRepo(e.target.checked);
                     if (error) setError(null);
                   }}
-                  className="mt-1 h-4 w-4 accent-amber-400"
+                  className="mt-1 h-4 w-4 accent-accent"
                 />
                 <span>
                   I understand and consent to sending private repository
@@ -185,51 +185,32 @@ export const SearchInput = ({
           </div>
         </div>
       )}
+
       {(error || (serverError && !privateRepoConsentRequired)) && (
         <div
-          className={`mt-4 rounded-none border px-4 py-3 text-sm animate-in fade-in slide-in-from-top-1 ${
-            serverErrorCode === "rate_limited" || serverErrorCode === "timeout"
-              ? "border-amber-500/30 bg-amber-500/10"
-              : "border-red-500/20 bg-red-500/10"
+          className={`border-2 px-4 py-3 text-[12px] ${
+            isRateLimited ? "border-accent/60" : "border-accent"
           }`}
         >
           {serverError ? (
             <>
-              <div
-                className={`flex items-center gap-2 ${
-                  serverErrorCode === "rate_limited" ||
-                  serverErrorCode === "timeout"
-                    ? "text-amber-300"
-                    : "text-red-300"
-                }`}
-              >
-                <AlertCircle size={14} />
-                <span className="font-semibold">
-                  {serverErrorCode === "timeout"
-                    ? "Request timed out"
-                    : serverErrorCode === "rate_limited"
-                      ? "Rate limit reached"
-                      : serverErrorCode === "model_error"
-                        ? "AI model unavailable"
-                        : authRequired
-                          ? "GitHub authentication required"
-                          : "Generation failed"}
-                </span>
+              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+                <AlertCircle size={13} />
+                {serverErrorCode === "timeout"
+                  ? "Request timed out"
+                  : serverErrorCode === "rate_limited"
+                    ? "Rate limit reached"
+                    : serverErrorCode === "model_error"
+                      ? "AI model unavailable"
+                      : authRequired
+                        ? "GitHub authentication required"
+                        : "Generation failed"}
               </div>
-              <p
-                className={`mt-1 leading-relaxed ${
-                  serverErrorCode === "rate_limited" ||
-                  serverErrorCode === "timeout"
-                    ? "text-amber-100/90"
-                    : "text-red-100/80"
-                }`}
-              >
-                {serverError}
-              </p>
+              <p className="mt-2 leading-relaxed text-paper/65">{serverError}</p>
             </>
           ) : (
-            <div className="flex items-center gap-2 text-red-300">
-              <AlertCircle size={14} />
+            <div className="flex items-center gap-2 text-accent">
+              <AlertCircle size={13} />
               {error}
             </div>
           )}
