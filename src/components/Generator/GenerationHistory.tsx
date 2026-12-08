@@ -111,9 +111,7 @@ export const GenerationHistory = ({
                     onRestore(entry);
                   }}
                   className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left transition-colors ${
-                    isActive
-                      ? "text-ink"
-                      : "text-paper/70 group-hover:text-ink"
+                    isActive ? "text-ink" : "text-paper/70 group-hover:text-ink"
                   }`}
                 >
                   <RotateCcw
