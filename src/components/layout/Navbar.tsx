@@ -17,7 +17,7 @@ export const Navbar = ({
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          aria-label="ReadmeGenAI home"
+          aria-label="ReadmeGenAI — home"
           className="group flex shrink-0 items-center gap-2.5"
         >
           <span className="flex h-8 w-8 items-center justify-center border-2 border-paper bg-lime text-ink shadow-[3px_3px_0_0_var(--paper)] transition-transform duration-150 group-hover:-translate-y-0.5">
