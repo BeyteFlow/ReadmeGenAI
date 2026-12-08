@@ -49,17 +49,35 @@ export const StatusPage = ({
         [{index}] {status}
       </span>
 
-      <h1 className="mt-8 max-w-[18ch] text-[clamp(2.6rem,8vw,5.6rem)] font-black uppercase leading-[0.82] tracking-[-0.05em]">
+      <h1
+        data-enter
+        style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+        className="mt-8 max-w-[18ch] text-[clamp(2.6rem,8vw,5.6rem)] font-black uppercase leading-[0.82] tracking-[-0.05em]"
+      >
         {title}
       </h1>
 
-      <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-paper/55">
+      <p
+        data-enter
+        style={{ "--enter-delay": "170ms" } as React.CSSProperties}
+        className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-paper/55"
+      >
         {lede}
       </p>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">{actions}</div>
+      <div
+        data-enter
+        style={{ "--enter-delay": "240ms" } as React.CSSProperties}
+        className="mt-8 flex flex-col gap-3 sm:flex-row"
+      >
+        {actions}
+      </div>
 
-      <div className="mt-12 w-full max-w-2xl border-2 border-paper/25 bg-ink-2">
+      <div
+        data-enter
+        style={{ "--enter-delay": "310ms" } as React.CSSProperties}
+        className="mt-12 w-full max-w-2xl border-2 border-paper/25 bg-ink-2"
+      >
         <div className="flex items-center justify-between border-b-2 border-paper/20 px-3 py-2">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 border border-accent bg-accent" />

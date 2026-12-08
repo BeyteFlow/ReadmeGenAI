@@ -204,10 +204,18 @@ export default function GeneratePageClient({ repoSlug }: GeneratePageProps) {
             </div>
 
             <div className="py-10 md:py-14">
-              <h1 className="text-[clamp(2.1rem,5vw,3.6rem)] font-black uppercase leading-[0.88] tracking-[-0.045em]">
+              <h1
+                data-enter
+                style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+                className="text-[clamp(2.1rem,5vw,3.6rem)] font-black uppercase leading-[0.88] tracking-[-0.045em]"
+              >
                 Generate your README.
               </h1>
-              <p className="mt-4 max-w-[54ch] text-[13px] leading-relaxed text-paper/50">
+              <p
+                data-enter
+                style={{ "--enter-delay": "180ms" } as React.CSSProperties}
+                className="mt-4 max-w-[54ch] text-[13px] leading-relaxed text-paper/50"
+              >
                 Paste a public GitHub URL. It reads the repo, detects the stack
                 and writes the markdown — usually in about four seconds.
               </p>

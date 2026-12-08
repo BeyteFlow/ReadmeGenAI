@@ -11,10 +11,17 @@ const README_FACTS = [
 
 export const Hero = () => (
   <section className="relative overflow-hidden border-b-2 border-paper/20">
-    <div aria-hidden className="grid-bg pointer-events-none absolute inset-0" />
+    <div
+      aria-hidden
+      className="grid-bg grid-drift pointer-events-none absolute inset-0"
+    />
 
     <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
-      <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 pt-24 pb-3 md:pt-28">
+      <div
+        data-enter
+        style={{ "--enter-delay": "0ms" } as React.CSSProperties}
+        className="flex items-center justify-between gap-4 border-b-2 border-paper/20 pt-24 pb-3 md:pt-28"
+      >
         <span className="label border-2 border-paper/30 px-2 py-1.5 text-paper/60">
           <span className="text-lime">[01]</span> AI documentation engine
         </span>
@@ -25,7 +32,11 @@ export const Hero = () => (
 
       <div className="grid grid-cols-12 gap-x-8 gap-y-12 py-12 md:py-16">
         <div className="col-span-12 lg:col-span-8">
-          <h1 className="text-[clamp(2.6rem,6.9vw,6.1rem)] font-black uppercase leading-[0.86] tracking-[-0.045em]">
+          <h1
+            data-enter
+            style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+            className="text-[clamp(2.6rem,6.9vw,6.1rem)] font-black uppercase leading-[0.86] tracking-[-0.045em]"
+          >
             Stop writing
             <br />
             <span className="-rotate-1 inline-block border-2 border-lime bg-lime px-2 text-ink">
@@ -35,7 +46,11 @@ export const Hero = () => (
             by hand.
           </h1>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div
+            data-enter
+            style={{ "--enter-delay": "200ms" } as React.CSSProperties}
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
             <Button asChild className="px-6 py-4">
               <Link href="/generate">
                 Generate a README
@@ -52,13 +67,21 @@ export const Hero = () => (
         </div>
 
         <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-4">
-          <p className="text-[15px] leading-relaxed text-paper/65">
+          <p
+            data-enter
+            style={{ "--enter-delay": "160ms" } as React.CSSProperties}
+            className="text-[15px] leading-relaxed text-paper/65"
+          >
             ReadmeGenAI is an AI README generator for GitHub. Paste a repository
             URL — it reads your code, detects the stack, and writes
             documentation a stranger can actually follow.
           </p>
 
-          <dl className="grid grid-cols-3 gap-2">
+          <dl
+            data-enter
+            style={{ "--enter-delay": "240ms" } as React.CSSProperties}
+            className="grid grid-cols-3 gap-2"
+          >
             {README_FACTS.map((fact) => (
               <div
                 key={fact.label}
@@ -75,7 +98,11 @@ export const Hero = () => (
       </div>
 
       {/* the one input */}
-      <div className="pb-4">
+      <div
+        data-enter
+        style={{ "--enter-delay": "320ms" } as React.CSSProperties}
+        className="pb-4"
+      >
         <Link
           href="/generate"
           className="press group flex flex-col overflow-hidden border-2 border-lime bg-paper text-ink shadow-[10px_10px_0_0_var(--lime)] sm:flex-row sm:items-stretch"

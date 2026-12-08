@@ -8,6 +8,7 @@
   --lime: #d8ff4a;
   --accent: #ff4a1c;
   --line: rgba(242, 237, 225, 0.18);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --background: var(--ink);
   --foreground: var(--paper);
 }
@@ -28,6 +29,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   scrollbar-color: #3a3a34 var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 body {
@@ -84,15 +96,18 @@ body {
   box-shadow: none !important;
 }
 
-/* ---------- scroll reveal ---------- */
+/* ---------- motion ---------- */
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(22px);
+    filter: blur(6px);
     transition:
-      opacity 0.4s ease-out,
-      transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+      opacity 0.75s var(--ease-out-expo),
+      transform 0.75s var(--ease-out-expo),
+      filter 0.75s var(--ease-out-expo),
+      translate 0.35s var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -100,17 +115,60 @@ body {
   [data-reveal][data-revealed] {
     opacity: 1;
     transform: none;
+    filter: none;
+  }
+
+  /* cards breathe under the cursor; `translate` is separate from transform,
+     so it never fights the reveal state */
+  article[data-reveal]:hover {
+    translate: 0 -4px;
+  }
+
+  /* above-the-fold entrance: pure CSS, plays on every load */
+  [data-enter] {
+    animation: enter-up 0.9s var(--ease-out-expo) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* one-cell pan — loops seamlessly because it moves exactly one grid tile */
+  .grid-drift {
+    animation: grid-pan 48s linear infinite;
+  }
+
+  @keyframes grid-pan {
+    to {
+      background-position: 80px 80px;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .caret {
+  .caret,
+  .grid-drift,
+  [data-enter] {
     animation: none !important;
   }
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+  }
+  article[data-reveal]:hover {
+    translate: none;
   }
 }
 

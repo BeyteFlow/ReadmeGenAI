@@ -493,11 +493,11 @@ export default function ExamplesClient() {
         {/* Modal */}
         {preview && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={() => setPreview(null)}
           >
             <div
-              className="w-full max-w-2xl border-2 border-paper bg-ink shadow-[10px_10px_0_0_var(--lime)]"
+              className="w-full max-w-2xl border-2 border-paper bg-ink shadow-[10px_10px_0_0_var(--lime)] animate-in fade-in zoom-in-95 duration-200"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
