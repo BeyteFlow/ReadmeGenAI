@@ -40,7 +40,7 @@ export const DocSections = () => {
     <section className="border-b-2 border-paper/20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
-          <span className="label text-paper/45">Reference</span>
+          <h2 className="label text-paper/45">Reference</h2>
           <span className="label text-paper/25">Everything you need</span>
         </div>
 

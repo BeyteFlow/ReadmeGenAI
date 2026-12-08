@@ -41,22 +41,21 @@ export default function LoadingOverlay() {
         </h1>
 
         <div className="mt-8 flex h-6 items-center gap-3">
-          <span className="inline-block h-3 w-3 animate-pulse border-2 border-lime bg-lime" />
+          <span className="inline-block h-3 w-3 border-2 border-lime bg-lime motion-safe:animate-pulse" />
           <span
-            className="label text-paper/60 animate-in fade-in slide-in-from-bottom-1 duration-300"
+            className="label text-paper/60 duration-300 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1"
             aria-live="polite"
           >
             {steps[loadingStep]}
           </span>
         </div>
 
-        {/* progress as boxes */}
+        {/* progress as boxes — indeterminate: the request can outlast the timer,
+            so we never claim it is complete */}
         <div
           className="mt-8 flex w-full max-w-md gap-1.5"
           role="progressbar"
-          aria-valuemin={1}
-          aria-valuemax={steps.length}
-          aria-valuenow={loadingStep + 1}
+          aria-label="Generating README"
         >
           {steps.map((step, i) => (
             <span
@@ -98,7 +97,7 @@ export default function LoadingOverlay() {
               </span>
             </div>
             {loadingStep >= 1 && (
-              <div className="flex gap-2 animate-in fade-in duration-300">
+              <div className="flex gap-2 motion-safe:animate-in motion-safe:fade-in duration-300">
                 <span className="shrink-0 text-lime">[OK]</span>
                 <span className="text-paper/55">
                   Repository tree parsed: 42 files found
@@ -106,7 +105,7 @@ export default function LoadingOverlay() {
               </div>
             )}
             {loadingStep >= 2 && (
-              <div className="flex gap-2 animate-in fade-in duration-300">
+              <div className="flex gap-2 motion-safe:animate-in motion-safe:fade-in duration-300">
                 <span className="shrink-0 text-lime">[OK]</span>
                 <span className="text-paper/55">
                   Exporting vector embeddings...
@@ -114,16 +113,16 @@ export default function LoadingOverlay() {
               </div>
             )}
             {loadingStep >= 3 && (
-              <div className="flex gap-2 animate-in fade-in duration-300">
+              <div className="flex gap-2 motion-safe:animate-in motion-safe:fade-in duration-300">
                 <span className="shrink-0 text-accent">[PROCESS]</span>
-                <span className="animate-pulse text-paper/80">
+                <span className="text-paper/80 motion-safe:animate-pulse">
                   Generating README.md via LLM-v4...
                 </span>
               </div>
             )}
             <div className="pt-1">
               <span className="text-lime">➜</span>
-              <span className="ml-1 inline-block h-3.5 w-2 animate-pulse bg-paper/40 align-middle" />
+              <span className="ml-1 inline-block h-3.5 w-2 bg-paper/40 align-middle motion-safe:animate-pulse" />
             </div>
           </div>
         </div>

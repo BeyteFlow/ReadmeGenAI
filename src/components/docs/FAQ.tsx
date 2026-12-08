@@ -18,7 +18,7 @@ export const FAQ = () => {
     <section className="bg-paper text-ink">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4 border-b-2 border-ink/20 py-4">
-          <span className="label text-ink/50">Questions</span>
+          <h2 className="label text-ink/50">Questions</h2>
           <span className="label text-ink/30">Asked before signing in</span>
         </div>
 

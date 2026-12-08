@@ -113,7 +113,7 @@ export const SearchInput = ({
             placeholder="https://github.com/username/repo"
             aria-label={ariaLabel}
             aria-invalid={Boolean(error)}
-            className="w-full bg-transparent py-5 font-mono text-[13px] text-ink placeholder:text-ink/35 focus:outline-none"
+            className="w-full bg-transparent py-5 font-mono text-[13px] text-ink placeholder:text-ink/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           />
         </label>
 
@@ -123,7 +123,7 @@ export const SearchInput = ({
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full appearance-none bg-transparent px-4 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/70 focus:outline-none sm:min-w-[132px]"
+              className="w-full appearance-none bg-transparent px-4 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:min-w-[132px]"
             >
               {languages.map((lang) => (
                 <option key={lang} value={lang} className="bg-paper text-ink">
@@ -139,7 +139,7 @@ export const SearchInput = ({
             className="press flex items-center justify-center gap-2 bg-ink px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-lime transition-colors hover:text-paper disabled:cursor-not-allowed disabled:opacity-45"
           >
             {isLoading ? (
-              <Loader2 className="animate-spin" size={16} />
+              <Loader2 className="motion-safe:animate-spin" size={16} />
             ) : (
               "Generate"
             )}

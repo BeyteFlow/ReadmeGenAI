@@ -41,14 +41,14 @@ export const PageHeader = ({
         <h1
           data-enter
           style={{ "--enter-delay": "80ms" } as React.CSSProperties}
-          className="col-span-12 text-[clamp(2.4rem,6.2vw,5rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] md:col-span-7"
+          className="col-span-1 text-[clamp(1.9rem,6.2vw,5rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] md:col-span-7"
         >
           {title}
         </h1>
         <p
           data-enter
           style={{ "--enter-delay": "180ms" } as React.CSSProperties}
-          className="col-span-12 max-w-[48ch] self-end text-[15px] leading-relaxed text-paper/55 md:col-span-5"
+          className="col-span-1 max-w-[48ch] self-end text-[15px] leading-relaxed text-paper/55 md:col-span-5"
         >
           {lede}
         </p>

@@ -102,7 +102,7 @@ export const GenerationHistory = ({
             return (
               <li
                 key={entry.id}
-                className={`group flex items-center ${isActive ? "bg-lime text-ink" : ""}`}
+                className={`group flex items-center ${isActive ? "bg-lime text-ink" : "hover:bg-paper hover:text-ink"}`}
               >
                 <button
                   type="button"
@@ -113,7 +113,7 @@ export const GenerationHistory = ({
                   className={`flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left transition-colors ${
                     isActive
                       ? "text-ink"
-                      : "text-paper/70 hover:bg-paper hover:text-ink"
+                      : "text-paper/70 group-hover:text-ink"
                   }`}
                 >
                   <RotateCcw
@@ -152,7 +152,7 @@ export const GenerationHistory = ({
                   className={`mr-3 shrink-0 border-2 border-transparent p-1.5 opacity-0 transition-colors hover:text-accent focus:opacity-100 group-hover:opacity-100 ${
                     isActive
                       ? "text-ink/50"
-                      : "text-paper/40 hover:border-accent/40"
+                      : "text-paper/40 group-hover:text-ink/40 hover:border-accent/40"
                   }`}
                 >
                   <Trash2 size={13} />

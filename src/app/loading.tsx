@@ -18,7 +18,7 @@ export default function Loading() {
           {Array.from({ length: 5 }).map((_, i) => (
             <span
               key={i}
-              className="h-2 flex-1 animate-pulse border-2 border-lime bg-lime"
+              className="h-2 flex-1 border-2 border-lime bg-lime motion-safe:animate-pulse"
               style={{ animationDelay: `${i * 140}ms` }}
             />
           ))}

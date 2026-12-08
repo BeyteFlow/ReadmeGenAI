@@ -236,6 +236,8 @@ body {
   [data-enter] {
     animation: none !important;
   }
+  /* no animation, so the list has to be readable where it sits: the marquee
+     rules at the bottom of this file handle wrap/mask/duplicate cleanup */
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
@@ -276,6 +278,29 @@ body {
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* reduced motion: the track never scrolls, so wrap it instead of clipping it,
+   and drop the duplicate copy that only exists to make the loop seamless */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .marquee-track > ul[aria-hidden="true"] {
+    display: none;
   }
 }
 
