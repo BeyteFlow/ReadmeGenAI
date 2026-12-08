@@ -42,10 +42,15 @@ export const StatusPage = ({
   extra,
 }: StatusPageProps) => (
   <div className="relative flex min-h-screen flex-col overflow-hidden bg-ink text-paper">
-    <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
+    <div
+      aria-hidden
+      className="grid-bg pointer-events-none absolute inset-0 opacity-70"
+    />
 
     <main className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-4 py-16 sm:px-6">
-      <span className={`label inline-block w-fit border-2 px-2 py-1.5 ${toneClass[tone]}`}>
+      <span
+        className={`label inline-block w-fit border-2 px-2 py-1.5 ${toneClass[tone]}`}
+      >
         [{index}] {status}
       </span>
 

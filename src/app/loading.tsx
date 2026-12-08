@@ -1,7 +1,10 @@
 export default function Loading() {
   return (
     <div className="relative flex min-h-[80vh] flex-col overflow-hidden bg-ink px-4 text-paper sm:px-6">
-      <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
+      <div
+        aria-hidden
+        className="grid-bg pointer-events-none absolute inset-0 opacity-70"
+      />
 
       <main className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center py-16">
         <span className="label w-fit border-2 border-lime px-2 py-1.5 text-lime">
@@ -24,7 +27,9 @@ export default function Loading() {
           ))}
         </div>
 
-        <p className="label mt-6 text-paper/40">Synchronizing with core.engine</p>
+        <p className="label mt-6 text-paper/40">
+          Synchronizing with core.engine
+        </p>
       </main>
     </div>
   );

@@ -206,7 +206,9 @@ export const SearchInput = ({
                         ? "GitHub authentication required"
                         : "Generation failed"}
               </div>
-              <p className="mt-2 leading-relaxed text-paper/65">{serverError}</p>
+              <p className="mt-2 leading-relaxed text-paper/65">
+                {serverError}
+              </p>
             </>
           ) : (
             <div className="flex items-center gap-2 text-accent">

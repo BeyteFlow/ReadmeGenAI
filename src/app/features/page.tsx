@@ -117,7 +117,9 @@ export default function FeaturesPage() {
                 <article
                   key={f.title}
                   data-reveal
-                  style={{ "--reveal-delay": `${i * 55}ms` } as React.CSSProperties}
+                  style={
+                    { "--reveal-delay": `${i * 55}ms` } as React.CSSProperties
+                  }
                   className="group flex flex-col gap-6 border-b-2 border-paper/20 p-6 transition-colors duration-200 hover:bg-paper hover:text-ink md:p-8 lg:border-r-2 lg:[&:nth-child(3n)]:border-r-0"
                 >
                   <div className="flex items-center justify-between">

@@ -19,8 +19,7 @@ export const Button = ({
       "bg-lime text-ink border-ink shadow-[4px_4px_0_0_var(--paper)] hover:shadow-[7px_7px_0_0_var(--paper)]",
     outline:
       "bg-transparent text-paper border-paper/45 hover:border-paper hover:bg-paper hover:text-ink",
-    ghost:
-      "bg-transparent text-paper/60 border-transparent hover:text-paper",
+    ghost: "bg-transparent text-paper/60 border-transparent hover:text-paper",
   };
 
   const Component = asChild ? Slot : "button";

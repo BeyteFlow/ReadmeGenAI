@@ -83,10 +83,7 @@ export const Hero = () => (
             className="grid grid-cols-3 gap-2"
           >
             {README_FACTS.map((fact) => (
-              <div
-                key={fact.label}
-                className="border-2 border-paper/25 p-2.5"
-              >
+              <div key={fact.label} className="border-2 border-paper/25 p-2.5">
                 <dt className="font-mono text-base font-bold leading-none">
                   {fact.value}
                 </dt>
