@@ -24,8 +24,7 @@ export const Navbar = ({
             <span className="font-mono text-sm font-bold leading-none">R</span>
           </span>
           <span className="font-mono text-[13px] font-bold tracking-tight">
-            readme<span className="text-accent">gen</span>
-            <span className="text-paper/40">.ai</span>
+            Readme<span className="text-accent">Gen</span>AI
           </span>
         </Link>
 
