@@ -41,7 +41,7 @@ export const ReadmeArtifact = () => (
 
       <div className="grid grid-cols-1 gap-5 py-6 lg:grid-cols-2 lg:gap-6 lg:py-8">
         {/* source */}
-        <div className="relative overflow-hidden border-2 border-ink bg-ink p-5 text-paper shadow-[6px_6px_0_0_var(--ink)] sm:p-6">
+        <div className="scan relative overflow-hidden border-2 border-ink bg-ink p-5 text-paper shadow-[6px_6px_0_0_var(--ink)] sm:p-6">
           <div className="mb-5 flex items-center justify-between border-b-2 border-paper/15 pb-3">
             <span className="label text-paper/40">
               readme.md <span className="text-paper/20">/ raw</span>
@@ -129,7 +129,7 @@ export const ReadmeArtifact = () => (
         </div>
 
         {/* rendered */}
-        <div className="flex flex-col border-2 border-ink bg-paper text-ink shadow-[6px_6px_0_0_var(--ink)]">
+        <div className="scan relative flex flex-col overflow-hidden border-2 border-ink bg-paper text-ink shadow-[6px_6px_0_0_var(--ink)]">
           <div className="flex items-center justify-between border-b-2 border-ink px-5 py-3">
             <span className="label text-ink/50">
               Preview <span className="text-ink/25">/ gfm</span>

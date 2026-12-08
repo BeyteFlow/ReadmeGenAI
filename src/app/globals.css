@@ -153,6 +153,80 @@ body {
       background-position: 80px 80px;
     }
   }
+
+  /* headline tracking settle: opens wide, lands tight */
+  [data-enter="settle"] {
+    animation-name: enter-settle;
+  }
+
+  @keyframes enter-settle {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(8px);
+      letter-spacing: 0.012em;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      letter-spacing: -0.045em;
+    }
+  }
+
+  /* terminal-style scanline that fires once on hover */
+  .scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(216, 255, 74, 0.18) 45%,
+      rgba(216, 255, 74, 0.28) 50%,
+      transparent 55%
+    );
+  }
+
+  .scan:hover::after {
+    animation: scanline 1.3s var(--ease-out-expo);
+  }
+
+  @keyframes scanline {
+    0% {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    12% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+}
+
+/* hero recedes as you scroll — CSS scroll timeline, no JS. Browsers without
+   support (Safari/Firefox today) simply keep the hero static. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-recede {
+      animation: recede linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 40px 640px;
+    }
+
+    @keyframes recede {
+      to {
+        opacity: 0.2;
+        transform: translateY(-48px) scale(0.988);
+        filter: blur(2px);
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -192,6 +266,11 @@ body {
 
 .marquee-mask:hover .marquee-track {
   animation-play-state: paused;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 52s;
 }
 
 @keyframes marquee {

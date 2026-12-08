@@ -30,10 +30,10 @@ export const Hero = () => (
         </span>
       </div>
 
-      <div className="grid grid-cols-12 gap-x-8 gap-y-12 py-12 md:py-16">
+      <div className="scroll-recede grid grid-cols-12 gap-x-8 gap-y-12 py-12 md:py-16">
         <div className="col-span-12 lg:col-span-8">
           <h1
-            data-enter
+            data-enter="settle"
             style={{ "--enter-delay": "80ms" } as React.CSSProperties}
             className="text-[clamp(2.6rem,6.9vw,6.1rem)] font-black uppercase leading-[0.86] tracking-[-0.045em]"
           >
