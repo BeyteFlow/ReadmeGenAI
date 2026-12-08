@@ -1,61 +1,132 @@
 import React from "react";
 import Link from "next/link";
-import { Zap, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { Button } from "../ui/Button";
-import { TerminalMockup } from "./TerminalMockup";
 
-export const Hero = () => {
-  return (
-    <section className="relative pt-32 pb-20 overflow-hidden bg-black">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-250 h-150 bg-blue-500/10 blur-[120px] rounded-full pointer-events-none" />
+const README_FACTS = [
+  { value: "4s", label: "Median run" },
+  { value: "100%", label: "Free tier" },
+  { value: "Gemini", label: "Engine" },
+];
 
-      <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-blue-400 mb-8 animate-in fade-in slide-in-from-bottom-3 duration-700">
-          <Zap size={12} fill="currentColor" />
-          <span>v1.0: Now with real-time codebase context</span>
-        </div>
+export const Hero = () => (
+  <section className="relative overflow-hidden border-b-2 border-paper/20">
+    <div
+      aria-hidden
+      className="grid-bg grid-drift pointer-events-none absolute inset-0"
+    />
 
-        {/* Headline */}
-        <h1 className="text-5xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          Generate GitHub README files <br />
-          <span className="bg-clip-text text-transparent bg-linear-to-b from-white to-white/40">
-            with AI, in seconds.
-          </span>
-        </h1>
-
-        {/* Sub-headline / Intro paragraph */}
-        <p className="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl mb-10 leading-relaxed animate-in fade-in slide-in-from-bottom-5 duration-1000">
-          ReadmeGenAI is the ultimate AI README generator for GitHub projects.
-          Paste your repository URL and our AI analyzes your code, detects your
-          tech stack, and produces a professional GitHub README in seconds.
-          Powered by Google Gemini, it handles everything from installation
-          guides to feature descriptions—giving your documentation the polish it
-          deserves.
-        </p>
-
-        {/* CTA Buttons - Fixed Routing */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-20 animate-in fade-in slide-in-from-bottom-6 duration-1000">
-          <Link href="/generate" className="w-full sm:w-auto">
-            {" "}
-            {/* Changed from "generate" to "/generate" */}
-            <Button className="w-full px-10 py-4 text-base shadow-xl shadow-white/5">
-              Get Started
-              <ArrowRight
-                size={18}
-                className="group-hover:translate-x-1 transition-transform"
-              />
-            </Button>
-          </Link>
-
-          <Link href="/examples" className="w-full sm:w-auto">
-            <Button variant="outline" className="w-full px-10 py-4 text-base">
-              View Examples
-            </Button>
-          </Link>
-        </div>
-
-        <TerminalMockup />
+    <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
+      <div
+        data-enter
+        style={{ "--enter-delay": "0ms" } as React.CSSProperties}
+        className="flex items-center justify-between gap-4 border-b-2 border-paper/20 pt-24 pb-3 md:pt-28"
+      >
+        <span className="label border-2 border-paper/30 px-2 py-1.5 text-paper/60">
+          <span className="text-lime">[01]</span> AI documentation engine
+        </span>
+        <span className="label hidden text-paper/30 sm:block">
+          reads public repos — writes markdown
+        </span>
       </div>
-    </section>
-  );
-};
+
+      <div className="scroll-recede grid grid-cols-12 gap-x-8 gap-y-12 py-12 md:py-16">
+        <div className="col-span-12 lg:col-span-8">
+          <h1
+            data-enter="settle"
+            style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+            className="text-[clamp(2.6rem,6.9vw,6.1rem)] font-black uppercase leading-[0.86] tracking-[-0.045em]"
+          >
+            Stop writing
+            <br />
+            <span className="-rotate-1 inline-block border-2 border-lime bg-lime px-2 text-ink">
+              READMEs
+            </span>
+            <br />
+            by hand.
+          </h1>
+
+          <div
+            data-enter
+            style={{ "--enter-delay": "200ms" } as React.CSSProperties}
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
+            <Button asChild className="px-6 py-4">
+              <Link href="/generate">
+                Generate a README
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="px-6 py-4">
+              <Link href="/examples">See real output</Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-4">
+          <p
+            data-enter
+            style={{ "--enter-delay": "160ms" } as React.CSSProperties}
+            className="text-[15px] leading-relaxed text-paper/65"
+          >
+            ReadmeGenAI is an AI README generator for GitHub. Paste a repository
+            URL — it reads your code, detects the stack, and writes
+            documentation a stranger can actually follow.
+          </p>
+
+          <dl
+            data-enter
+            style={{ "--enter-delay": "240ms" } as React.CSSProperties}
+            className="grid grid-cols-3 gap-2"
+          >
+            {README_FACTS.map((fact) => (
+              <div key={fact.label} className="border-2 border-paper/25 p-2.5">
+                <dt className="font-mono text-base font-bold leading-none">
+                  {fact.value}
+                </dt>
+                <dd className="label mt-2 text-paper/40">{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      {/* the one input */}
+      <div
+        data-enter
+        style={{ "--enter-delay": "320ms" } as React.CSSProperties}
+        className="pb-4"
+      >
+        <Link
+          href="/generate"
+          className="press group flex flex-col overflow-hidden border-2 border-lime bg-paper text-ink shadow-[10px_10px_0_0_var(--lime)] sm:flex-row sm:items-stretch"
+        >
+          <div className="flex flex-1 items-center gap-2 px-4 py-4">
+            <Github size={16} className="shrink-0 text-ink/50" />
+            <span className="label shrink-0 text-ink/50">github.com/</span>
+            <span className="truncate font-mono text-sm font-medium">
+              BeyteFlow/ReadmeGenAI
+            </span>
+            <span className="caret ml-0.5 inline-block h-4 w-[8px] shrink-0 bg-accent" />
+            <span className="label ml-auto hidden shrink-0 text-ink/40 lg:block">
+              enter ↵
+            </span>
+            <span className="label hidden shrink-0 border-2 border-ink/30 px-1.5 py-1 text-ink/60 sm:block">
+              free
+            </span>
+          </div>
+          <span className="flex items-center justify-center gap-2 border-t-2 border-ink bg-ink px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-lime transition-colors group-hover:bg-accent group-hover:text-ink sm:border-l-2 sm:border-t-0">
+            Generate
+            <ArrowUpRight size={14} />
+          </span>
+        </Link>
+        <p className="label pb-4 pt-5 text-paper/30">
+          No signup · any public repo · plain markdown out
+        </p>
+      </div>
+    </div>
+  </section>
+);

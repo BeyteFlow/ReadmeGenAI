@@ -22,108 +22,131 @@ export default function LoadingOverlay() {
   }, [steps.length]);
 
   return (
-    <div className="fixed inset-0 z-9999 bg-black text-white selection:bg-blue-500/30 font-sans antialiased flex flex-col items-center justify-center overflow-hidden px-6">
-      {/* Background Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div className="fixed inset-0 z-9999 flex flex-col items-center justify-center overflow-hidden bg-ink px-6 text-paper">
+      <div aria-hidden className="grid-bg absolute inset-0 opacity-70" />
 
-      <main className="z-10 flex flex-col items-center justify-center text-center max-w-4xl w-full">
-        {/* Hero Loading Text */}
-        <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-4 leading-tight">
-          Crafting your <br />
-          <span className="bg-linear-to-b from-white to-gray-500 bg-clip-text text-transparent">
-            documentation.
+      <main className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center">
+        <span className="label border-2 border-paper/25 px-2 py-1.5 text-lime">
+          [03] Working
+        </span>
+
+        <h1 className="mt-6 text-[clamp(2rem,5.5vw,3.6rem)] font-black uppercase leading-[0.86] tracking-[-0.045em]">
+          Writing the
+          <br />
+          <span className="-rotate-1 inline-block bg-lime px-[0.12em] pt-[0.03em] pb-[0.05em] leading-[0.78] text-ink">
+            readme
           </span>
+          <br />
+          now.
         </h1>
 
-        <div className="flex items-center gap-3 text-gray-400 font-medium mb-12 h-6">
-          <span className="inline-block w-4 h-4 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></span>
-          <span className="animate-in fade-in slide-in-from-bottom-1 duration-300">
+        <div className="mt-8 flex h-6 items-center gap-3">
+          <span className="inline-block h-3 w-3 border-2 border-lime bg-lime motion-safe:animate-pulse" />
+          <span
+            className="label text-paper/60 duration-300 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1"
+            aria-live="polite"
+          >
             {steps[loadingStep]}
           </span>
         </div>
 
-        {/* Simulation Terminal */}
-        <div className="w-full max-w-xl bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
-          <div className="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/5 text-[10px] font-mono text-gray-500 tracking-widest uppercase">
+        {/* progress as boxes — indeterminate: the request can outlast the timer,
+            so we never claim it is complete */}
+        <div
+          className="mt-8 flex w-full max-w-md gap-1.5"
+          role="progressbar"
+          aria-label="Generating README"
+        >
+          {steps.map((step, i) => (
+            <span
+              key={step}
+              className={`h-2 flex-1 border-2 ${
+                i <= loadingStep
+                  ? "border-lime bg-lime"
+                  : "border-paper/20 bg-transparent"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Simulation terminal */}
+        <div className="mt-8 w-full border-2 border-paper/30 bg-ink-2 text-left">
+          <div className="flex items-center justify-between border-b-2 border-paper/20 px-3 py-2">
             <div className="flex gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-white/10"></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-white/10"></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-white/10"></div>
+              <span className="h-2.5 w-2.5 border border-accent bg-accent" />
+              <span className="h-2.5 w-2.5 border border-paper/30 bg-paper/20" />
+              <span className="h-2.5 w-2.5 border border-lime bg-lime" />
             </div>
-            <div className="flex items-center gap-2">
-              <Terminal size={12} />
-              <span>AI_RUNTIME_STATUS</span>
-            </div>
+            <span className="label flex items-center gap-2 text-paper/40">
+              <Terminal size={11} />
+              runtime status
+            </span>
           </div>
-          <div className="p-6 font-mono text-xs text-left space-y-2 leading-relaxed h-40 overflow-hidden">
-            <div className="flex gap-2 text-blue-400/80">
-              <span className="shrink-0">[INFO]</span>
-              <span className="text-gray-400">
+
+          <div className="h-40 space-y-2 overflow-hidden p-4 font-mono text-[11px] leading-relaxed">
+            <div className="flex gap-2">
+              <span className="shrink-0 text-lime">[INFO]</span>
+              <span className="text-paper/55">
                 Loading generative weights... OK
               </span>
             </div>
-            <div className="flex gap-2 text-blue-400/80">
-              <span className="shrink-0">[INFO]</span>
-              <span className="text-gray-400">
+            <div className="flex gap-2">
+              <span className="shrink-0 text-lime">[INFO]</span>
+              <span className="text-paper/55">
                 Context window initialized (128k tokens)
               </span>
             </div>
             {loadingStep >= 1 && (
-              <div className="flex gap-2 text-green-400/80 animate-in fade-in duration-300">
-                <span className="shrink-0">[SUCCESS]</span>
-                <span className="text-gray-400">
+              <div className="flex gap-2 motion-safe:animate-in motion-safe:fade-in duration-300">
+                <span className="shrink-0 text-lime">[OK]</span>
+                <span className="text-paper/55">
                   Repository tree parsed: 42 files found
                 </span>
               </div>
             )}
             {loadingStep >= 2 && (
-              <div className="flex gap-2 text-green-400/80 animate-in fade-in duration-300">
-                <span className="shrink-0">[SUCCESS]</span>
-                <span className="text-gray-400">
+              <div className="flex gap-2 motion-safe:animate-in motion-safe:fade-in duration-300">
+                <span className="shrink-0 text-lime">[OK]</span>
+                <span className="text-paper/55">
                   Exporting vector embeddings...
                 </span>
               </div>
             )}
             {loadingStep >= 3 && (
-              <div className="flex gap-2 text-purple-400 animate-in fade-in duration-300">
-                <span className="shrink-0">[PROCESS]</span>
-                <span className="text-gray-300 animate-pulse">
+              <div className="flex gap-2 motion-safe:animate-in motion-safe:fade-in duration-300">
+                <span className="shrink-0 text-accent">[PROCESS]</span>
+                <span className="text-paper/80 motion-safe:animate-pulse">
                   Generating README.md via LLM-v4...
                 </span>
               </div>
             )}
             <div className="pt-1">
-              <span className="text-blue-500">➜</span>
-              <span className="w-2 h-4 bg-white/20 inline-block animate-pulse align-middle ml-1"></span>
+              <span className="text-lime">➜</span>
+              <span className="ml-1 inline-block h-3.5 w-2 bg-paper/40 align-middle motion-safe:animate-pulse" />
             </div>
           </div>
         </div>
 
-        {/* Feature Hints */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-xl">
-          <div className="p-3 rounded-lg border border-white/5 bg-white/2 flex items-center gap-3 text-left">
-            <div className="w-8 h-8 rounded bg-blue-500/10 flex items-center justify-center shrink-0">
-              <Cpu size={16} className="text-blue-400" />
-            </div>
+        {/* Hints */}
+        <div className="mt-6 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="flex items-center gap-3 border-2 border-paper/20 p-3 text-left">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-paper/25 text-lime">
+              <Cpu size={14} />
+            </span>
             <div>
-              <h4 className="font-bold text-[11px] uppercase tracking-wider text-gray-400">
-                Pro Tip
-              </h4>
-              <p className="text-xs text-gray-500">
+              <h4 className="label text-paper/45">Pro tip</h4>
+              <p className="mt-1 text-[11px] text-paper/50">
                 Add a .readmegenai config for custom styles.
               </p>
             </div>
           </div>
-          <div className="p-3 rounded-lg border border-white/5 bg-white/2 flex items-center gap-3 text-left">
-            <div className="w-8 h-8 rounded bg-purple-500/10 flex items-center justify-center shrink-0">
-              <Code2 size={16} className="text-purple-400" />
-            </div>
+          <div className="flex items-center gap-3 border-2 border-paper/20 p-3 text-left">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-paper/25 text-lime">
+              <Code2 size={14} />
+            </span>
             <div>
-              <h4 className="font-bold text-[11px] uppercase tracking-wider text-gray-400">
-                Integration
-              </h4>
-              <p className="text-xs text-gray-500">
+              <h4 className="label text-paper/45">Integration</h4>
+              <p className="mt-1 text-[11px] text-paper/50">
                 Supports JS, Python, Go, and Rust natively.
               </p>
             </div>

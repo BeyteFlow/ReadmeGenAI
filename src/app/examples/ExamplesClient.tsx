@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { ExternalLink, Eye, X, Copy, Check, Github } from "lucide-react";
 import Link from "next/link";
 import { navLinks } from "@/constants/navLinks";
@@ -330,147 +330,168 @@ export default function ExamplesClient() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-blue-500/30">
+    <div className="min-h-screen bg-ink text-paper">
       <Navbar links={navLinks} />
 
-      <main className="pt-32 pb-20 px-4">
-        {/* Header */}
-        <div className="max-w-5xl mx-auto text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-6">
-            See the README structure <br />
-            <span className="bg-clip-text text-transparent bg-linear-to-b from-white to-white/40">
-              ReadmeGenAI produces.
-            </span>
-          </h1>
-          <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-            ReadmeGenAI detects a repository&apos;s language, framework and
-            dependencies, then writes sections that match that stack &mdash; a
-            Go service gets build and test commands, a component library gets
-            usage examples and a theming note, a Python API gets endpoint
-            tables. The samples below show the structure for six common project
-            types.
-          </p>
-          <p className="text-gray-500 text-sm max-w-2xl mx-auto mt-6">
-            Sample output, shown to illustrate format. Repository names, star
-            counts and links are real; the markdown is an example of the section
-            layout, not a generation from that repository.
-          </p>
-        </div>
+      <main>
+        <PageHeader
+          index="03"
+          label="Examples"
+          meta="Sample output, real repos"
+          title={
+            <>
+              See the README
+              <br />
+              <span className="text-paper/35">structure</span>
+              <br />
+              it produces.
+            </>
+          }
+          lede="ReadmeGenAI detects a repository's language, framework and dependencies, then writes sections that match that stack — a Go service gets build and test commands, a component library gets usage examples and a theming note."
+        />
 
-        {/* Grid */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {examples.map((example) => (
-            <div
-              key={example.repo}
-              className="group relative p-8 rounded-3xl bg-zinc-950 border border-white/5 hover:border-white/20 transition-all flex flex-col"
-            >
-              <div className="flex justify-between items-start mb-6">
-                <span className="p-2.5 rounded-xl bg-white/5 text-[10px] font-semibold tracking-wider uppercase text-gray-300">
-                  {example.language}
-                </span>
-                <button
-                  onClick={() =>
-                    setPreview({
-                      markdown: example.markdown,
-                      repo: example.repo,
-                    })
-                  }
-                  className="flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors"
-                  aria-label={`Preview sample README for ${example.repo}`}
-                >
-                  <Eye size={14} /> Sample output
-                </button>
-              </div>
-
-              <h2 className="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">
-                {example.title}
-              </h2>
-
-              <a
-                href={`https://github.com/${example.repo}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-gray-500 font-mono mb-4 hover:text-gray-300 transition-colors w-fit"
-              >
-                <Github size={13} className="shrink-0" />
-                {example.repo}
-                <span className="text-gray-600">
-                  &middot; {formatStars(example.stars)} stars
-                </span>
-              </a>
-
-              <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                {example.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-8 mt-auto">
-                {example.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-1 rounded-md bg-white/5 text-[10px] font-semibold tracking-wider uppercase text-gray-400"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <Button variant="outline" className="w-full text-sm py-2" asChild>
-                <Link href="/generate">
-                  Generate for your repo
-                  <ExternalLink size={14} />
-                </Link>
-              </Button>
+        <section className="border-b-2 border-paper/20">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
+              <span className="label text-paper/45">Six project types</span>
+              <span className="label max-w-[46ch] text-paper/25">
+                Sample output shown to illustrate format. Repo names and stars
+                are real; the markdown is a section layout, not a generation.
+              </span>
             </div>
-          ))}
-        </div>
+
+            <div className="grid grid-cols-1 border-paper/20 md:grid-cols-2 lg:grid-cols-3">
+              {examples.map((example, index) => (
+                <article
+                  key={example.repo}
+                  data-reveal
+                  style={
+                    {
+                      "--reveal-delay": `${index * 55}ms`,
+                    } as React.CSSProperties
+                  }
+                  className="group flex flex-col border-b-2 border-paper/20 p-6 transition-colors duration-200 hover:bg-paper hover:text-ink md:p-8 lg:border-r-2 lg:[&:nth-child(3n)]:border-r-0"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="label border-2 border-paper/25 px-2 py-1.5 text-paper/60 group-hover:border-ink/30 group-hover:text-ink/60">
+                      {example.language}
+                    </span>
+                    <button
+                      onClick={() =>
+                        setPreview({
+                          markdown: example.markdown,
+                          repo: example.repo,
+                        })
+                      }
+                      className="label flex items-center gap-1.5 text-lime underline decoration-2 underline-offset-4 hover:text-accent group-hover:text-accent"
+                      aria-label={`Preview sample README for ${example.repo}`}
+                    >
+                      <Eye size={12} /> Sample output
+                    </button>
+                  </div>
+
+                  <h2 className="mt-8 text-[17px] font-black uppercase leading-tight tracking-[-0.02em]">
+                    {example.title}
+                  </h2>
+
+                  <a
+                    href={`https://github.com/${example.repo}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex w-fit items-center gap-2 font-mono text-[11px] text-paper/45 transition-colors hover:text-paper group-hover:text-ink/60 group-hover:hover:text-ink"
+                  >
+                    <Github size={12} className="shrink-0" />
+                    {example.repo}
+                    <span className="text-paper/30 group-hover:text-ink/40">
+                      · {formatStars(example.stars)} stars
+                    </span>
+                  </a>
+
+                  <p className="mt-4 text-[13px] leading-relaxed text-paper/55 group-hover:text-ink/65">
+                    {example.description}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap gap-2 pt-8">
+                    {example.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="label border border-paper/20 px-2 py-1 text-paper/45 group-hover:border-ink/20 group-hover:text-ink/50"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href="/generate"
+                    className="press mt-6 inline-flex items-center justify-between gap-2 border-2 border-paper/35 px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-paper/80 hover:border-ink hover:bg-ink hover:text-lime group-hover:border-ink group-hover:text-ink group-hover:hover:bg-ink group-hover:hover:text-lime"
+                  >
+                    Generate for your repo
+                    <ExternalLink size={13} />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* How it adapts */}
-        <section className="max-w-4xl mx-auto mt-24">
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tighter mb-8 text-center">
-            What changes between project types
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-base font-bold mb-2 text-white">
-                Install and run commands
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                ReadmeGenAI reads package manifests to pick the right commands
-                &mdash; <code className="text-gray-300">npm</code> for a Node
-                project, <code className="text-gray-300">go install</code> for
-                Go, <code className="text-gray-300">cargo add</code> for Rust,
-                <code className="text-gray-300"> pip</code> for Python.
-              </p>
+        <section className="border-b-2 border-paper/20">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+            <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 py-4">
+              <span className="label text-paper/45">
+                What changes between project types
+              </span>
+              <span className="label text-paper/25">04 notes</span>
             </div>
-            <div>
-              <h3 className="text-base font-bold mb-2 text-white">
-                Dependency-aware feature lists
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Detected frameworks shape the feature section, so a Next.js repo
-                describes routing and rendering while a Flask app describes
-                routes and templates.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-base font-bold mb-2 text-white">
-                Language detection
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Output language is selectable across 13 options, so the README
-                can ship in English, Danish, Spanish, French, German, Chinese,
-                Japanese, Korean, Portuguese, Russian, Arabic or Turkish.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-base font-bold mb-2 text-white">
-                Standard Markdown only
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Output is plain CommonMark with GitHub-flavoured tables and code
-                fences &mdash; no badges to maintain, no HTML, nothing that
-                breaks when rendered on a different host.
-              </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              {[
+                {
+                  title: "Install and run commands",
+                  body: (
+                    <>
+                      ReadmeGenAI reads package manifests to pick the right
+                      commands — <code>npm</code> for a Node project,{" "}
+                      <code>go install</code> for Go, <code>cargo add</code> for
+                      Rust, <code>pip</code> for Python.
+                    </>
+                  ),
+                },
+                {
+                  title: "Dependency-aware feature lists",
+                  body: "Detected frameworks shape the feature section, so a Next.js repo describes routing and rendering while a Flask app describes routes and templates.",
+                },
+                {
+                  title: "Language detection",
+                  body: "Output language is selectable across 13 options, so the README can ship in English, Danish, Spanish, French, German, Chinese, Japanese, Korean, Portuguese, Russian, Arabic or Turkish.",
+                },
+                {
+                  title: "Standard Markdown only",
+                  body: "Output is plain CommonMark with GitHub-flavoured tables and code fences — no badges to maintain, no HTML, nothing that breaks when rendered on a different host.",
+                },
+              ].map((note, i) => (
+                <article
+                  key={note.title}
+                  data-reveal
+                  style={
+                    { "--reveal-delay": `${i * 55}ms` } as React.CSSProperties
+                  }
+                  className="border-b-2 border-paper/20 p-6 md:p-8 md:even:border-l-2 md:even:border-paper/20 md:[&:nth-last-child(-n+2)]:border-b-0"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="label border-2 border-paper/25 px-2 py-1.5 text-lime">
+                      0{i + 1}
+                    </span>
+                    <h3 className="text-[13px] font-black uppercase tracking-[0.02em]">
+                      {note.title}
+                    </h3>
+                  </div>
+                  <p className="mt-4 text-[13px] leading-relaxed text-paper/55 [&_code]:font-mono [&_code]:text-paper/80">
+                    {note.body}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -478,31 +499,31 @@ export default function ExamplesClient() {
         {/* Modal */}
         {preview && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-300"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in duration-200"
             onClick={() => setPreview(null)}
           >
             <div
-              className="bg-zinc-900 border border-white/10 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
+              className="w-full max-w-2xl border-2 border-paper bg-ink shadow-[10px_10px_0_0_var(--lime)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 duration-200"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
               aria-label={`Sample README for ${preview.repo}`}
             >
-              <div className="flex items-center justify-between p-4 border-b border-white/5 bg-white/5">
-                <span className="text-xs font-mono text-gray-400">
-                  SAMPLE_README.md
+              <div className="flex items-center justify-between gap-4 border-b-2 border-paper/20 px-4 py-3">
+                <span className="label text-paper/50">
+                  sample_readme.md · {preview.repo}
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   <button
                     onClick={() => handleCopy(preview.markdown)}
                     title="Copy to clipboard"
                     aria-label="Copy sample README"
-                    className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
+                    className="press flex h-9 w-9 items-center justify-center border-2 border-paper/25 text-paper/60 hover:border-lime hover:text-lime"
                   >
                     {copied ? (
-                      <Check size={16} className="text-emerald-400" />
+                      <Check size={14} className="text-lime" />
                     ) : (
-                      <Copy size={16} />
+                      <Copy size={14} />
                     )}
                   </button>
                   <button
@@ -512,14 +533,14 @@ export default function ExamplesClient() {
                       setPreview(null);
                       setCopied(false);
                     }}
-                    className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
+                    className="press flex h-9 w-9 items-center justify-center border-2 border-paper/25 text-paper/60 hover:border-accent hover:text-accent"
                   >
-                    <X size={16} />
+                    <X size={14} />
                   </button>
                 </div>
               </div>
-              <div className="p-8 max-h-[60vh] overflow-y-auto">
-                <pre className="text-sm text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed">
+              <div className="max-h-[60vh] overflow-y-auto p-5 md:p-7">
+                <pre className="whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-paper/70">
                   {preview.markdown}
                 </pre>
               </div>
@@ -528,14 +549,20 @@ export default function ExamplesClient() {
         )}
 
         {/* CTA */}
-        <div className="mt-24 max-w-4xl mx-auto p-12 rounded-[3rem] bg-linear-to-b from-zinc-900 to-black border border-white/5 text-center">
-          <h2 className="text-3xl font-bold mb-6">
-            Ready to document your project?
-          </h2>
-          <Button className="px-12 py-6 text-lg" asChild>
-            <Link href="/generate">Start Generating for Free</Link>
-          </Button>
-        </div>
+        <section className="bg-lime text-ink">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between md:py-14">
+            <h2 className="max-w-[20ch] text-[clamp(1.8rem,4vw,3rem)] font-black uppercase leading-[0.9] tracking-[-0.04em]">
+              Ready to document your project?
+            </h2>
+            <Link
+              href="/generate"
+              className="press inline-flex w-fit items-center gap-3 border-2 border-ink bg-ink px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-lime shadow-[6px_6px_0_0_var(--paper)] hover:text-paper"
+            >
+              Start generating — free
+              <ExternalLink size={15} />
+            </Link>
+          </div>
+        </section>
       </main>
 
       <Footer />

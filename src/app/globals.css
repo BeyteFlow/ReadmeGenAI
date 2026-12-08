@@ -2,26 +2,314 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0c0c0a;
+  --ink-2: #151513;
+  --paper: #f2ede1;
+  --lime: #d8ff4a;
+  --accent: #ff4a1c;
+  --line: rgba(242, 237, 225, 0.18);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --background: var(--ink);
+  --foreground: var(--paper);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-lime: var(--lime);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #3a3a34 var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* ---------- neo-brutalist primitives ---------- */
+
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(242, 237, 225, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 237, 225, 0.055) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.grid-bg-ink {
+  background-image:
+    linear-gradient(to right, rgba(12, 12, 10, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 12, 10, 0.09) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.press {
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.14s cubic-bezier(0.2, 0.7, 0.3, 1),
+    background-color 0.14s,
+    color 0.14s,
+    border-color 0.14s;
+}
+
+.press:hover {
+  transform: translate(-2px, -2px);
+}
+
+.press:active {
+  transform: translate(3px, 3px);
+  box-shadow: none !important;
+}
+
+/* ---------- motion ---------- */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+    transition:
+      opacity 0.75s var(--ease-out-expo),
+      transform 0.75s var(--ease-out-expo),
+      filter 0.75s var(--ease-out-expo),
+      translate 0.35s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* data-revealed is written by JS only — React never owns it */
+  [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* cards breathe under the cursor; `translate` is separate from transform,
+     so it never fights the reveal state */
+  article[data-reveal]:hover {
+    translate: 0 -4px;
+  }
+
+  /* above-the-fold entrance: pure CSS, plays on every load */
+  [data-enter] {
+    animation: enter-up 0.9s var(--ease-out-expo) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* one-cell pan — loops seamlessly because it moves exactly one grid tile */
+  .grid-drift {
+    animation: grid-pan 48s linear infinite;
+  }
+
+  @keyframes grid-pan {
+    to {
+      background-position: 80px 80px;
+    }
+  }
+
+  /* headline tracking settle: opens wide, lands tight */
+  [data-enter="settle"] {
+    animation-name: enter-settle;
+  }
+
+  @keyframes enter-settle {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(8px);
+      letter-spacing: 0.012em;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      letter-spacing: -0.045em;
+    }
+  }
+
+  /* terminal-style scanline that fires once on hover */
+  .scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(216, 255, 74, 0.18) 45%,
+      rgba(216, 255, 74, 0.28) 50%,
+      transparent 55%
+    );
+  }
+
+  .scan:hover::after {
+    animation: scanline 1.3s var(--ease-out-expo);
+  }
+
+  @keyframes scanline {
+    0% {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    12% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+}
+
+/* hero recedes as you scroll — CSS scroll timeline, no JS. Browsers without
+   support (Safari/Firefox today) simply keep the hero static. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-recede {
+      animation: recede linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 40px 640px;
+    }
+
+    @keyframes recede {
+      to {
+        opacity: 0.2;
+        transform: translateY(-48px) scale(0.988);
+        filter: blur(2px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .caret,
+  .grid-drift,
+  [data-enter] {
+    animation: none !important;
+  }
+  /* no animation, so the list has to be readable where it sits: the marquee
+     rules at the bottom of this file handle wrap/mask/duplicate cleanup */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  article[data-reveal]:hover {
+    translate: none;
+  }
+}
+
+/* ---------- marquee ---------- */
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4%,
+    black 96%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* reduced motion: the track never scrolls, so wrap it instead of clipping it,
+   and drop the duplicate copy that only exists to make the loop seamless */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .marquee-track > ul[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.caret {
+  animation: blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }

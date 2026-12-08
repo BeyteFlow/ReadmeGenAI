@@ -1,42 +1,35 @@
-"use client";
-
-import styles from "./loading.module.css";
-
 export default function Loading() {
-  const dots = Array.from({ length: 12 });
-
   return (
-    <div className="min-h-[80vh] bg-black text-white font-sans antialiased flex flex-col items-center justify-center relative overflow-hidden px-6">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div className="relative flex min-h-[80vh] flex-col overflow-hidden bg-ink px-4 text-paper sm:px-6">
+      <div
+        aria-hidden
+        className="grid-bg pointer-events-none absolute inset-0 opacity-70"
+      />
 
-      <main className="z-10 flex flex-col items-center justify-center text-center">
-        <div className="relative w-20 h-20 mb-12">
-          {dots.map((_, i) => (
-            <div
+      <main className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center py-16">
+        <span className="label w-fit border-2 border-lime px-2 py-1.5 text-lime">
+          Loading
+        </span>
+
+        <h1 className="mt-8 text-[clamp(2.6rem,8vw,5.6rem)] font-black uppercase leading-[0.82] tracking-[-0.05em]">
+          Assembling
+          <br />
+          <span className="text-paper/30">the page.</span>
+        </h1>
+
+        <div className="mt-8 flex w-full max-w-md gap-1.5">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span
               key={i}
-              className={`absolute top-0 left-0 w-full h-full ${styles.dotContainer}`}
-            >
-              <div
-                className={`w-2.5 h-2.5 bg-white rounded-full mx-auto shadow-[0_0_10px_rgba(255,255,255,0.2)] ${styles.dotItem} ${styles.dotWrapper}`}
-              />
-            </div>
+              className="h-2 flex-1 border-2 border-lime bg-lime motion-safe:animate-pulse"
+              style={{ animationDelay: `${i * 140}ms` }}
+            />
           ))}
         </div>
 
-        <div className="space-y-4">
-          <h2 className="text-3xl font-black tracking-[0.4em] text-white animate-pulse uppercase">
-            LOADING
-          </h2>
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-[11px] text-gray-400 font-mono tracking-[0.2em] uppercase max-w-60 leading-relaxed">
-              Synchronizing with{" "}
-              <span className="text-blue-400">core.engine</span>
-            </p>
-            <div className="w-12 h-px bg-linear-to-r from-transparent via-blue-500/50 to-transparent"></div>
-          </div>
-        </div>
+        <p className="label mt-6 text-paper/40">
+          Synchronizing with core.engine
+        </p>
       </main>
     </div>
   );

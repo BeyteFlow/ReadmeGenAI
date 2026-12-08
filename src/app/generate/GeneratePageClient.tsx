@@ -179,7 +179,7 @@ export default function GeneratePageClient({ repoSlug }: GeneratePageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-ink text-paper">
       {/* UI LOADING OVERLAY 
          Renders on top of everything when isLoading is true 
       */}
@@ -187,40 +187,81 @@ export default function GeneratePageClient({ repoSlug }: GeneratePageProps) {
 
       <Navbar links={navLinks} />
 
-      <main className="pt-40 pb-20 px-4 max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-10 text-center">
-          Generate Your AI-Powered README
-        </h1>
-        <SearchInput
-          key={`${restoreKey}|${restoredForm?.url ?? ""}|${restoredForm?.language ?? ""}`}
-          onGenerate={handleGenerate}
-          isLoading={isLoading}
-          initialValue={
-            restoredForm?.url ??
-            (repoSlug ? `https://github.com/${repoSlug}` : "")
-          }
-          initialLanguage={restoredForm?.language ?? "English"}
-          ariaLabel="Enter GitHub repository URL to generate README"
-          serverError={errorMessage}
-          authRequired={authRequired}
-          serverErrorCode={errorCode}
-          privateRepoConsentRequired={privateRepoConsentRequired}
-          onClearPrivateRepoConsent={clearGenerateFormState}
-        />
-        <div className="mt-4">
-          <GenerationHistory
-            entries={history}
-            activeEntryId={activeHistoryEntryId}
-            onRestore={handleRestoreGeneration}
-            onDelete={handleDeleteHistoryEntry}
-            onClearAll={handleClearHistory}
+      <main>
+        <section className="relative overflow-hidden border-b-2 border-paper/20 pt-16">
+          <div
+            aria-hidden
+            className="grid-bg pointer-events-none absolute inset-0"
           />
-        </div>
-        <div ref={previewRef} className="scroll-mt-24">
-          <MarkdownPreview content={markdown} />
-        </div>
+          <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-paper/20 py-4">
+              <span className="label border-2 border-paper/25 px-2 py-1.5 text-lime">
+                [01] Generate
+              </span>
+              <span className="label text-paper/35">
+                Public repos · no account required
+              </span>
+            </div>
+
+            <div className="py-10 md:py-14">
+              <h1
+                data-enter
+                style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+                className="text-[clamp(2.1rem,5vw,3.6rem)] font-black uppercase leading-[0.88] tracking-[-0.045em]"
+              >
+                Generate your README.
+              </h1>
+              <p
+                data-enter
+                style={{ "--enter-delay": "180ms" } as React.CSSProperties}
+                className="mt-4 max-w-[54ch] text-[13px] leading-relaxed text-paper/50"
+              >
+                Paste a public GitHub URL. It reads the repo, detects the stack
+                and writes the markdown — usually in about four seconds.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b-2 border-paper/20">
+          <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 md:py-14">
+            <div className="mx-auto w-full max-w-4xl">
+              <SearchInput
+                key={`${restoreKey}|${restoredForm?.url ?? ""}|${restoredForm?.language ?? ""}`}
+                onGenerate={handleGenerate}
+                isLoading={isLoading}
+                initialValue={
+                  restoredForm?.url ??
+                  (repoSlug ? `https://github.com/${repoSlug}` : "")
+                }
+                initialLanguage={restoredForm?.language ?? "English"}
+                ariaLabel="Enter GitHub repository URL to generate README"
+                serverError={errorMessage}
+                authRequired={authRequired}
+                serverErrorCode={errorCode}
+                privateRepoConsentRequired={privateRepoConsentRequired}
+                onClearPrivateRepoConsent={clearGenerateFormState}
+              />
+              <div className="mt-6">
+                <GenerationHistory
+                  entries={history}
+                  activeEntryId={activeHistoryEntryId}
+                  onRestore={handleRestoreGeneration}
+                  onDelete={handleDeleteHistoryEntry}
+                  onClearAll={handleClearHistory}
+                />
+              </div>
+              <div ref={previewRef} className="scroll-mt-24">
+                <MarkdownPreview content={markdown} />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-      <TerminalMockup />
+
+      <div className="px-4 sm:px-6">
+        <TerminalMockup />
+      </div>
       <Footer />
     </div>
   );
