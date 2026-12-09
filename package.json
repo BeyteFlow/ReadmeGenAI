@@ -16,7 +16,7 @@
     "lucide-react": "^0.577.0",
     "next": "^16.5.0",
     "next-auth": "^4.24.15",
-    "octokit": "^5.0.5",
+    "octokit": "^5.0.7",
     "react": "19.3.1",
     "react-dom": "19.2.8",
     "react-markdown": "^10.1.0",
