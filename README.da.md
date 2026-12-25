@@ -33,21 +33,21 @@ Grænsefladen bruger et mørkt neo-brutalistisk designsystem med farvetokens for
 
 ## Teknologistak
 
-| Teknologi | Formål |
-| --- | --- |
-| Node.js | JavaScript-runtime |
-| TypeScript | Applikationens programmeringssprog |
-| React 19 | UI-bibliotek |
-| Next.js 16 | Applikationsframework og routing |
-| Tailwind CSS 4 | Utility-baseret styling |
-| PostCSS | Kører Tailwind CSS' PostCSS-pluginpipeline |
-| Geist | Sans- og monospace-skrifttyper indlæst med Next.js |
-| lucide-react | Ikoner i brugergrænsefladen |
-| next-auth | GitHub OAuth og sessioner |
-| octokit | Adgang til GitHub-projektmetadata og filtræ |
-| `@google/generative-ai` | README-generering med Gemini |
-| react-markdown | Markdown-forhåndsvisning med understøttelse af GitHub Flavored Markdown |
-| ESLint, Vitest | Linting og tests |
+| Teknologi               | Formål                                                                  |
+| ----------------------- | ----------------------------------------------------------------------- |
+| Node.js                 | JavaScript-runtime                                                      |
+| TypeScript              | Applikationens programmeringssprog                                      |
+| React 19                | UI-bibliotek                                                            |
+| Next.js 16              | Applikationsframework og routing                                        |
+| Tailwind CSS 4          | Utility-baseret styling                                                 |
+| PostCSS                 | Kører Tailwind CSS' PostCSS-pluginpipeline                              |
+| Geist                   | Sans- og monospace-skrifttyper indlæst med Next.js                      |
+| lucide-react            | Ikoner i brugergrænsefladen                                             |
+| next-auth               | GitHub OAuth og sessioner                                               |
+| octokit                 | Adgang til GitHub-projektmetadata og filtræ                             |
+| `@google/generative-ai` | README-generering med Gemini                                            |
+| react-markdown          | Markdown-forhåndsvisning med understøttelse af GitHub Flavored Markdown |
+| ESLint, Vitest          | Linting og tests                                                        |
 
 ## Mappestruktur
 

@@ -42,21 +42,21 @@ The interface uses a dark neo-brutalist design system built around ink, paper, l
 
 ## Tech Stack
 
-| Technology | Purpose |
-| --- | --- |
-| Node.js | JavaScript runtime |
-| TypeScript | Application language |
-| React 19 | UI library |
-| Next.js 16 | App framework and routing |
-| Tailwind CSS 4 | Utility-first styling |
-| PostCSS | Runs the Tailwind CSS PostCSS plugin pipeline |
-| Geist | Sans and monospace fonts loaded with Next.js |
-| lucide-react | Interface icons |
-| next-auth | GitHub OAuth and sessions |
-| octokit | GitHub repository metadata and tree access |
-| `@google/generative-ai` | Gemini README generation |
-| react-markdown | Markdown preview, with GitHub Flavored Markdown support |
-| ESLint, Vitest | Linting and tests |
+| Technology              | Purpose                                                 |
+| ----------------------- | ------------------------------------------------------- |
+| Node.js                 | JavaScript runtime                                      |
+| TypeScript              | Application language                                    |
+| React 19                | UI library                                              |
+| Next.js 16              | App framework and routing                               |
+| Tailwind CSS 4          | Utility-first styling                                   |
+| PostCSS                 | Runs the Tailwind CSS PostCSS plugin pipeline           |
+| Geist                   | Sans and monospace fonts loaded with Next.js            |
+| lucide-react            | Interface icons                                         |
+| next-auth               | GitHub OAuth and sessions                               |
+| octokit                 | GitHub repository metadata and tree access              |
+| `@google/generative-ai` | Gemini README generation                                |
+| react-markdown          | Markdown preview, with GitHub Flavored Markdown support |
+| ESLint, Vitest          | Linting and tests                                       |
 
 ## Directory Structure
 
