@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "Instantly create professional GitHub README files with ReadmeGenAI. Our AI README generator analyzes your repo and produces polished markdown docs in seconds.",
   icons: {
     icon: [
+      { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
