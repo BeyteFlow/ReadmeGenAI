@@ -464,7 +464,7 @@ export default function ExamplesClient() {
                 },
                 {
                   title: "Language detection",
-                  body: "Output language is selectable across 13 options, so the README can ship in English, Danish, Spanish, French, German, Chinese, Japanese, Korean, Portuguese, Russian, Arabic or Turkish.",
+                  body: "Output language is selectable across 12 options, so the README can ship in English, Danish, Spanish, French, German, Chinese, Japanese, Korean, Portuguese, Russian, Arabic or Turkish.",
                 },
                 {
                   title: "Standard Markdown only",
