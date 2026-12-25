@@ -32,7 +32,7 @@ const SECTIONS = [
   "License",
   "GFM tables",
   "Copy as markdown",
-  "13 languages",
+  "12 languages",
 ];
 
 const Copy = ({
